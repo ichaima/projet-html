@@ -3,191 +3,276 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Boucles - Code Visuel</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <title>Boucles | CodePro</title>
+    <link rel="icon" href="icon.png" type="image/png">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
     <style>
-        .conveyor-animation {
+        /* ANIMATIONS SPÉCIFIQUES AUX BOUCLES */
+        .loop-animation-container {
             width: 100%;
-            height: 100px;
-            background: linear-gradient(90deg, #e0e0e0, #f5f5f5);
-            border-radius: 10px;
+            height: 150px;
             position: relative;
             overflow: hidden;
-            margin: 20px 0;
+            background: rgba(99, 102, 241, 0.05);
+            border-radius: var(--border-radius);
+            border: 1px solid var(--border-color);
+            margin: 2rem 0;
         }
         
-        .conveyor-belt {
+        .conveyor-track {
             position: absolute;
-            width: 200%;
-            height: 100%;
-            background: repeating-linear-gradient(
-                90deg,
-                #ccc 0px,
-                #ccc 20px,
-                #ddd 20px,
-                #ddd 40px
+            top: 50%;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, 
+                transparent, 
+                var(--primary), 
+                transparent
             );
-            animation: moveBelt 10s linear infinite;
+            transform: translateY(-50%);
         }
         
-        @keyframes moveBelt {
-            0% { transform: translateX(0); }
-            100% { transform: translateX(-50%); }
-        }
-        
-        .item {
+        .moving-item {
             position: absolute;
             width: 60px;
             height: 60px;
-            background: #4a6fa5;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
             color: white;
+            border-radius: 10px;
             display: flex;
             align-items: center;
             justify-content: center;
-            border-radius: 8px;
             font-weight: bold;
-            top: 20px;
-            animation: moveItem 10s linear infinite;
+            font-size: 1.2rem;
+            top: 50%;
+            transform: translateY(-50%);
+            animation: moveLoop 8s linear infinite;
+            box-shadow: 0 4px 15px rgba(99, 102, 241, 0.3);
         }
         
-        @keyframes moveItem {
-            0% { left: 100%; transform: translateX(0); }
-            100% { left: -100px; transform: translateX(-100%); }
+        .moving-item:nth-child(2) { animation-delay: -2s; }
+        .moving-item:nth-child(3) { animation-delay: -4s; }
+        .moving-item:nth-child(4) { animation-delay: -6s; }
+        
+        @keyframes moveLoop {
+            0% { left: -60px; }
+            100% { left: 100%; }
         }
         
-        .item:nth-child(2) { animation-delay: -2.5s; }
-        .item:nth-child(3) { animation-delay: -5s; }
-        .item:nth-child(4) { animation-delay: -7.5s; }
-        
-        .loop-controls {
-            background: #f8f9fa;
-            border-radius: 10px;
-            padding: 20px;
-            margin-top: 20px;
+        /* CONTROLES DE BOUCLE */
+        .loop-controls-panel {
+            background: var(--bg-card);
+            border-radius: var(--border-radius);
+            padding: 2rem;
+            border: 1px solid var(--border-color);
+            margin-bottom: 2rem;
         }
         
         .iteration-counter {
-            font-size: 2rem;
-            font-weight: bold;
-            color: #4a6fa5;
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary);
             text-align: center;
-            margin: 20px 0;
+            margin: 1.5rem 0;
+            font-family: 'JetBrains Mono', monospace;
+        }
+        
+        .loop-output {
+            background: #1a1b26;
+            border-radius: var(--border-radius-sm);
+            padding: 1.5rem;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.95rem;
+            line-height: 1.8;
+            height: 200px;
+            overflow-y: auto;
+            border: 1px solid var(--border-color);
+        }
+        
+        .fruit-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+        
+        .fruit-item {
+            background: var(--bg-surface);
+            border-radius: 10px;
+            padding: 1.5rem;
+            text-align: center;
+            font-size: 2rem;
+            border: 2px solid transparent;
+            transition: all 0.3s;
+        }
+        
+        .fruit-item.active {
+            border-color: var(--primary);
+            background: rgba(99, 102, 241, 0.1);
+            transform: scale(1.1);
+        }
+        
+        .slider-container {
+            background: var(--bg-surface);
+            padding: 1.5rem;
+            border-radius: var(--border-radius-sm);
+            margin: 1.5rem 0;
+        }
+        
+        .slider-value {
+            color: var(--primary);
+            font-weight: 600;
+            font-size: 1.2rem;
         }
     </style>
 </head>
-<body>
-    <!-- Navigation (identique aux autres pages) -->
-    <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+<body class="dark-theme">
+    <!-- Navigation Pro (identique à index.html) -->
+    <nav class="navbar navbar-expand-lg fixed-top">
         <div class="container">
             <a class="navbar-brand" href="index.html">
-                <i class="fas fa-code me-2"></i>
-                <span class="brand-text">CodeVisuel</span>
+                <div class="logo">
+                    <i class="fas fa-code me-2"></i>
+                    <span class="logo-text">Code<span class="logo-highlight">Pro</span></span>
+                </div>
             </a>
+            
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
-                <span class="navbar-toggler-icon"></span>
+                <i class="fas fa-bars"></i>
             </button>
+            
             <div class="collapse navbar-collapse" id="navbarNav">
                 <ul class="navbar-nav ms-auto">
                     <li class="nav-item">
-                        <a class="nav-link" href="index.html">
-                            <i class="fas fa-home me-1"></i>Accueil
-                        </a>
+                        <a class="nav-link" href="index.html">Accueil</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="variables.html">
-                            <i class="fas fa-box-open me-1"></i>Variables
-                        </a>
+                        <a class="nav-link" href="variables.html">Variables</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link active" href="boucles.html">
-                            <i class="fas fa-retweet me-1"></i>Boucles
-                        </a>
+                        <a class="nav-link active" href="boucles.html">Boucles</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="fonctions.html">
-                            <i class="fas fa-industry me-1"></i>Fonctions
-                        </a>
+                        <a class="nav-link" href="fonctions.html">Fonctions</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="conditions.html">
-                            <i class="fas fa-code-branch me-1"></i>Conditions
-                        </a>
+                        <a class="nav-link" href="conditions.html">Conditions</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="quiz.html">
-                            <i class="fas fa-gamepad me-1"></i>Quiz
-                        </a>
+                        <a class="nav-link" href="quiz.html">Quiz</a>
                     </li>
                 </ul>
             </div>
         </div>
     </nav>
 
-    <!-- Header -->
-    <section class="page-header py-5 mt-5">
+    <!-- Page Header (identique à variables.html) -->
+    <section class="page-header">
         <div class="container">
-            <div class="row align-items-center">
-                <div class="col-lg-6">
-                    <h1 class="display-5 fw-bold">
-                        <i class="fas fa-retweet text-primary me-3"></i>
-                        Boucles
-                    </h1>
-                    <p class="lead">Comprendre les boucles comme un tapis roulant qui répète</p>
-                    <div class="badge bg-primary fs-6 mb-3">Répétition</div>
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="index.html">Accueil</a></li>
+                    <li class="breadcrumb-item active">Boucles</li>
+                </ol>
+            </nav>
+            
+            <div class="header-content">
+                <div class="concept-badge">
+                    <i class="fas fa-infinity"></i>
+                    <span>Concept Fondamental</span>
                 </div>
-                <div class="col-lg-6 text-lg-end">
-                    <div class="breadcrumb">
-                        <a href="index.html">Accueil</a> > 
-                        <span class="text-muted">Boucles</span>
-                    </div>
-                </div>
+                <h1 class="display-5 fw-bold">Boucles</h1>
+                <p class="lead">Répétition intelligente pour automatiser les tâches</p>
             </div>
         </div>
     </section>
 
-    <!-- Analogie Visuelle -->
-    <section class="analogy-section py-5 bg-light">
+    <!-- Analogy Section -->
+    <section class="analogy-section">
         <div class="container">
-            <div class="row">
-                <div class="col-lg-8 mx-auto text-center">
-                    <h2 class="mb-4">Analogie Visuelle</h2>
-                    <p class="mb-5">Une boucle est comme un <strong>tapis roulant</strong> qui traite chaque élément un par un.</p>
-                    
-                    <div class="analogy-visual mb-5">
-                        <div class="analogy-world">
-                            <h4 class="text-success mb-4">Tapis Roulant</h4>
-                            <div class="conveyor-animation">
-                                <div class="conveyor-belt"></div>
-                                <div class="item">1</div>
-                                <div class="item">2</div>
-                                <div class="item">3</div>
-                                <div class="item">4</div>
-                            </div>
-                            <p class="mt-3">Chaque boîte passe et reçoit le même traitement</p>
-                        </div>
-                        
-                        <div class="analogy-arrow">
-                            <i class="fas fa-arrow-down fa-3x text-muted mt-4 mb-4"></i>
-                        </div>
-                        
-                        <div class="analogy-code">
-                            <h4 class="text-primary mb-4">Code Equivalent</h4>
-                            <div class="code-block">
-<pre><code>// Boucle for
-for(let i = 0; i < 4; i++) {
-    console.log("Traitement de l'élément " + i);
-    // Le même code s'exécute 4 fois
-}</code></pre>
-                            </div>
-                        </div>
+            <div class="section-header">
+                <h2 class="section-title">Analogie Visuelle</h2>
+                <p class="section-subtitle">Comprendre les boucles comme un tapis roulant</p>
+            </div>
+            
+            <div class="analogy-container">
+                <div class="analogy-world">
+                    <div class="analogy-label">
+                        <i class="fas fa-conveyor-belt"></i>
+                        <span>Monde Réel</span>
                     </div>
-                    
-                    <div class="alert alert-info">
-                        <i class="fas fa-lightbulb me-2"></i>
-                        <strong>Astuce :</strong> Une boucle permet d'éviter de répéter le même code manuellement
+                    <div class="visualization-area">
+                        <div class="loop-animation-container">
+                            <div class="conveyor-track"></div>
+                            <div class="moving-item">📦1</div>
+                            <div class="moving-item">📦2</div>
+                            <div class="moving-item">📦3</div>
+                            <div class="moving-item">📦4</div>
+                        </div>
+                        <p class="text-center mt-3">Chaque boîte reçoit le même traitement</p>
+                    </div>
+                </div>
+                
+                <div class="analogy-connection">
+                    <div class="connection-line"></div>
+                    <div class="connection-icon">
+                        <i class="fas fa-arrow-right"></i>
+                    </div>
+                </div>
+                
+                <div class="analogy-code">
+                    <div class="analogy-label">
+                        <i class="fas fa-code"></i>
+                        <span>Code Équivalent</span>
+                    </div>
+                    <div class="code-display">
+                        <div class="code-header">
+                            <div class="code-dots">
+                                <span></span>
+                                <span></span>
+                                <span></span>
+                            </div>
+                            <span>boucle.js</span>
+                        </div>
+                        <div class="code-content">
+                            <div class="code-line">
+                                <span class="code-comment">// Boucle for - Répétition contrôlée</span>
+                            </div>
+                            <div class="code-line">
+                                <span class="code-keyword">for</span>(
+                                <span class="code-variable">let</span> 
+                                <span class="code-variable">i</span> 
+                                <span class="code-operator">=</span> 
+                                <span class="code-number">0</span>;
+                            </div>
+                            <div class="code-line">
+                                <span class="indent"></span>
+                                <span class="code-variable">i</span> 
+                                <span class="code-operator"><</span> 
+                                <span class="code-number">4</span>;
+                            </div>
+                            <div class="code-line">
+                                <span class="indent"></span>
+                                <span class="code-variable">i</span>
+                                <span class="code-operator">++</span>) {
+                            </div>
+                            <div class="code-line">
+                                <span class="indent"></span>
+                                <span class="indent"></span>
+                                <span class="code-function">traiterBoite</span>(
+                                <span class="code-variable">i</span>);
+                            </div>
+                            <div class="code-line">
+                                <span class="indent"></span>
+                                <span class="code-comment">// Même code, 4 fois</span>
+                            </div>
+                            <div class="code-line">}</div>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -195,54 +280,189 @@ for(let i = 0; i < 4; i++) {
     </section>
 
     <!-- Types de Boucles -->
-    <section class="types-section py-5">
+    <section class="types-section">
         <div class="container">
-            <h2 class="text-center mb-5">Types de Boucles</h2>
+            <h2 class="section-title text-center">Types de Boucles</h2>
+            <p class="section-subtitle text-center mb-5">Chaque type pour un besoin spécifique</p>
             
-            <div class="row">
-                <div class="col-md-4">
-                    <div class="loop-type-card">
-                        <div class="loop-icon bg-primary">
-                            <i class="fas fa-redo"></i>
-                        </div>
-                        <h4>For</h4>
-                        <p>Quand on connaît le nombre d'itérations</p>
-                        <div class="code-example-small">
-<pre><code>for(let i = 0; i < 5; i++) {
-    // Répète 5 fois
-}</code></pre>
-                        </div>
+            <div class="types-grid">
+                <div class="type-card">
+                    <div class="type-icon">
+                        <i class="fas fa-redo"></i>
+                    </div>
+                    <h4>For</h4>
+                    <p>Quand on connaît le nombre d'itérations</p>
+                    <div class="type-example">
+                        <code>for(let i = 0; i < 5; i++)</code>
                     </div>
                 </div>
                 
-                <div class="col-md-4">
-                    <div class="loop-type-card">
-                        <div class="loop-icon bg-success">
-                            <i class="fas fa-sync"></i>
-                        </div>
-                        <h4>While</h4>
-                        <p>Tant qu'une condition est vraie</p>
-                        <div class="code-example-small">
-<pre><code>while(condition) {
-    // Répète tant que
-    // condition = true
-}</code></pre>
-                        </div>
+                <div class="type-card">
+                    <div class="type-icon">
+                        <i class="fas fa-sync-alt"></i>
+                    </div>
+                    <h4>While</h4>
+                    <p>Tant qu'une condition est vraie</p>
+                    <div class="type-example">
+                        <code>while(condition) { }</code>
                     </div>
                 </div>
                 
-                <div class="col-md-4">
-                    <div class="loop-type-card">
-                        <div class="loop-icon bg-warning">
-                            <i class="fas fa-list"></i>
+                <div class="type-card">
+                    <div class="type-icon">
+                        <i class="fas fa-list"></i>
+                    </div>
+                    <h4>For...of</h4>
+                    <p>Pour parcourir des tableaux</p>
+                    <div class="type-example">
+                        <code>for(let item of list)</code>
+                    </div>
+                </div>
+                
+                <div class="type-card">
+                    <div class="type-icon">
+                        <i class="fas fa-infinity"></i>
+                    </div>
+                    <h4>Do...While</h4>
+                    <p>Exécute au moins une fois</p>
+                    <div class="type-example">
+                        <code>do { } while(cond)</code>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Demo -->
+    <section class="demo-section">
+        <div class="container">
+            <div class="demo-header">
+                <h2 class="section-title">Simulation Interactive</h2>
+                <p class="section-subtitle">Contrôlez une boucle en temps réel</p>
+            </div>
+            
+            <div class="demo-container">
+                <div class="demo-controls">
+                    <div class="loop-controls-panel">
+                        <div class="control-group">
+                            <label class="control-label">Nombre d'itérations : <span class="slider-value" id="iterationsValue">5</span></label>
+                            <div class="slider-container">
+                                <input type="range" class="form-range" min="1" max="10" value="5" id="iterationsSlider">
+                                <div class="d-flex justify-content-between mt-2">
+                                    <small>1</small>
+                                    <small>5</small>
+                                    <small>10</small>
+                                </div>
+                            </div>
                         </div>
-                        <h4>For...of</h4>
-                        <p>Pour parcourir chaque élément d'une liste</p>
-                        <div class="code-example-small">
-<pre><code>for(let element of liste) {
-    // Traite chaque
-    // élément
-}</code></pre>
+                        
+                        <div class="iteration-counter" id="counterDisplay">
+                            Itération: 0/5
+                        </div>
+                        
+                        <div class="control-buttons d-grid gap-2">
+                            <button class="btn btn-control" onclick="startLoop()">
+                                <i class="fas fa-play me-2"></i>Démarrer la boucle
+                            </button>
+                            <button class="btn btn-control btn-reset" onclick="resetLoop()">
+                                <i class="fas fa-stop me-2"></i>Arrêter/Réinitialiser
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="loop-output" id="loopOutput">
+                        <div class="output-line">Prêt à démarrer...</div>
+                        <div class="output-line">Définissez le nombre d'itérations</div>
+                        <div class="output-line">et cliquez sur "Démarrer"</div>
+                    </div>
+                </div>
+                
+                <div class="demo-output">
+                    <div class="output-header">
+                        <i class="fas fa-code"></i>
+                        <span>Visualisation & Code</span>
+                    </div>
+                    
+                    <div class="code-display mt-3">
+                        <div class="code-content">
+                            <div class="code-line">
+                                <span class="code-comment">// Boucle configurable</span>
+                            </div>
+                            <div class="code-line">
+                                <span class="code-keyword">let</span> 
+                                <span class="code-variable">fruits</span> 
+                                <span class="code-operator">=</span> [
+                            </div>
+                            <div class="code-line">
+                                <span class="indent"></span>
+                                <span class="code-string">"🍎"</span>,
+                                <span class="code-string">"🍌"</span>,
+                                <span class="code-string">"🍊"</span>,
+                            </div>
+                            <div class="code-line">
+                                <span class="indent"></span>
+                                <span class="code-string">"🍇"</span>,
+                                <span class="code-string">"🍓"</span>
+                            </div>
+                            <div class="code-line">];</div>
+                            <div class="code-line">
+                                <span class="code-keyword">let</span> 
+                                <span class="code-variable">iterations</span> 
+                                <span class="code-operator">=</span> 
+                                <span id="iterationsCode" class="code-number">5</span>;
+                            </div>
+                            <div class="code-line">
+                                <span class="code-keyword">for</span>(
+                                <span class="code-keyword">let</span> 
+                                <span class="code-variable">i</span> 
+                                <span class="code-operator">=</span> 
+                                <span class="code-number">0</span>;
+                            </div>
+                            <div class="code-line">
+                                <span class="indent"></span>
+                                <span class="code-variable">i</span> 
+                                <span class="code-operator"><</span> 
+                                <span class="code-variable">iterations</span>;
+                            </div>
+                            <div class="code-line">
+                                <span class="indent"></span>
+                                <span class="code-variable">i</span>
+                                <span class="code-operator">++</span>) {
+                            </div>
+                            <div class="code-line">
+                                <span class="indent"></span>
+                                <span class="indent"></span>
+                                <span class="code-function">console</span>.<span class="code-function">log</span>(
+                            </div>
+                            <div class="code-line">
+                                <span class="indent"></span>
+                                <span class="indent"></span>
+                                <span class="indent"></span>
+                                <span class="code-string">"Fruit "</span> 
+                                <span class="code-operator">+</span> 
+                                <span class="code-variable">i</span> 
+                                <span class="code-operator">+</span> 
+                                <span class="code-string">": "</span> 
+                                <span class="code-operator">+</span> 
+                                <span class="code-variable">fruits</span>[
+                                <span class="code-variable">i</span>]
+                            </div>
+                            <div class="code-line">
+                                <span class="indent"></span>
+                                <span class="indent"></span>);
+                            </div>
+                            <div class="code-line">}</div>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-4">
+                        <h5 class="mb-3">Visualisation des fruits :</h5>
+                        <div class="fruit-grid">
+                            <div class="fruit-item" data-index="0">🍎</div>
+                            <div class="fruit-item" data-index="1">🍌</div>
+                            <div class="fruit-item" data-index="2">🍊</div>
+                            <div class="fruit-item" data-index="3">🍇</div>
+                            <div class="fruit-item" data-index="4">🍓</div>
                         </div>
                     </div>
                 </div>
@@ -250,177 +470,208 @@ for(let i = 0; i < 4; i++) {
         </div>
     </section>
 
-    <!-- Simulation Interactive -->
-    <section class="interactive-section py-5 bg-light">
+    <!-- Quick Quiz -->
+    <section class="quiz-preview">
         <div class="container">
-            <h2 class="text-center mb-5">Simulation Interactive</h2>
-            
-            <div class="row">
-                <div class="col-lg-6">
-                    <div class="loop-controls">
-                        <h5>Contrôlez la boucle</h5>
-                        <div class="mb-3">
-                            <label class="form-label">Nombre d'itérations : <span id="iterationsValue">5</span></label>
-                            <input type="range" class="form-range" min="1" max="10" value="5" id="iterationsSlider">
-                        </div>
-                        
-                        <button class="btn btn-primary me-2" onclick="startLoop()">
-                            <i class="fas fa-play"></i> Démarrer
-                        </button>
-                        <button class="btn btn-secondary" onclick="resetLoop()">
-                            <i class="fas fa-stop"></i> Arrêter
-                        </button>
-                        
-                        <div class="iteration-counter" id="counterDisplay">
-                            Itération: 0/5
-                        </div>
+            <div class="quiz-card">
+                <div class="quiz-header">
+                    <h3>Testez vos connaissances</h3>
+                    <p>Question rapide sur les boucles</p>
+                </div>
+                <div class="quiz-body">
+                    <h5>Combien de fois cette boucle s'exécute-t-elle ?</h5>
+                    <div class="code-example-small mb-3">
+                        <code>for(let i = 0; i < 3; i++) { }</code>
                     </div>
-                    
-                    <div class="mt-4">
-                        <h5>Résultat :</h5>
-                        <div id="loopOutput" class="output-window">
-                            Cliquez sur "Démarrer" pour voir la boucle en action...
+                    <div class="quiz-options">
+                        <div class="quiz-option" data-correct="false">
+                            <span class="option-letter">A</span>
+                            <span class="option-text">2 fois</span>
+                        </div>
+                        <div class="quiz-option correct-answer" data-correct="true">
+                            <span class="option-letter">B</span>
+                            <span class="option-text">3 fois</span>
+                        </div>
+                        <div class="quiz-option" data-correct="false">
+                            <span class="option-letter">C</span>
+                            <span class="option-text">4 fois</span>
                         </div>
                     </div>
                 </div>
-                
-                <div class="col-lg-6">
-                    <div class="code-editor">
-                        <h5>Code de la boucle :</h5>
-<pre id="codePreview"><code>let fruits = ["🍎", "🍌", "🍊", "🍇", "🍓"];
-let iterations = <span id="iterationsCode">5</span>;
-
-for(let i = 0; i < iterations; i++) {
-    console.log("Fruit " + (i+1) + ": " + fruits[i]);
-    // Traitement sur chaque fruit
-}</code></pre>
-                        
-                        <div class="mt-4">
-                            <h5>Visualisation :</h5>
-                            <div class="fruit-loop-visual mt-3">
-                                <div class="fruit-item" data-index="0">🍎</div>
-                                <div class="fruit-item" data-index="1">🍌</div>
-                                <div class="fruit-item" data-index="2">🍊</div>
-                                <div class="fruit-item" data-index="3">🍇</div>
-                                <div class="fruit-item" data-index="4">🍓</div>
-                            </div>
-                        </div>
-                    </div>
+                <div class="quiz-footer">
+                    <a href="quiz.html" class="btn btn-primary">
+                        <i class="fas fa-gamepad me-2"></i>Quiz Complet
+                    </a>
                 </div>
             </div>
         </div>
     </section>
 
     <!-- Navigation -->
-    <section class="concept-navigation py-5">
+    <section class="page-navigation">
         <div class="container">
-            <div class="row">
-                <div class="col-6 text-start">
-                    <a href="variables.html" class="btn btn-outline-primary">
-                        <i class="fas fa-arrow-left me-2"></i>
-                        Variables
-                    </a>
-                </div>
-                <div class="col-6 text-end">
-                    <a href="fonctions.html" class="btn btn-primary">
-                        Suivant : Fonctions
-                        <i class="fas fa-arrow-right ms-2"></i>
-                    </a>
-                </div>
+            <div class="nav-buttons">
+                <a href="variables.html" class="btn btn-outline">
+                    <i class="fas fa-arrow-left me-2"></i>
+                    Variables
+                </a>
+                <a href="fonctions.html" class="btn btn-primary">
+                    Suivant : Fonctions
+                    <i class="fas fa-arrow-right ms-2"></i>
+                </a>
             </div>
         </div>
     </section>
 
     <!-- Footer -->
-    <footer class="bg-dark text-white py-4">
+    <footer>
         <div class="container">
-            <div class="row">
-                <div class="col-md-6">
-                    <h5><i class="fas fa-code me-2"></i>CodeVisuel</h5>
-                    <p class="mb-0">Apprendre la programmation visuellement</p>
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <div class="logo">
+                        <i class="fas fa-code me-2"></i>
+                        <span class="logo-text">Code<span class="logo-highlight">Pro</span></span>
+                    </div>
+                    <p class="footer-text">Programmation visuelle & éducative</p>
                 </div>
-                <div class="col-md-6 text-md-end">
-                    <p class="mb-0">Projet éducatif - HTML/CSS/Bootstrap</p>
+                <div class="footer-links">
+                    <a href="index.html">Accueil</a>
+                    <a href="quiz.html">Quiz</a>
+                    <a href="variables.html">Variables</a>
+                    <a href="boucles.html">Boucles</a>
                 </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 CodePro. Projet éducatif - HTML/CSS/Bootstrap</p>
             </div>
         </div>
     </footer>
 
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
     <script>
-        // Gestion du slider
+        // Variables de contrôle
+        let loopInterval;
+        let currentIteration = 0;
+        let totalIterations = 5;
+        let isRunning = false;
+        
+        // Éléments DOM
         const iterationsSlider = document.getElementById('iterationsSlider');
         const iterationsValue = document.getElementById('iterationsValue');
         const iterationsCode = document.getElementById('iterationsCode');
+        const counterDisplay = document.getElementById('counterDisplay');
+        const loopOutput = document.getElementById('loopOutput');
         
+        // Fruits pour la visualisation
+        const fruits = ["🍎", "🍌", "🍊", "🍇", "🍓", "🥝", "🍍", "🥭", "🍑", "🍒"];
+        
+        // Initialiser le slider
         iterationsSlider.addEventListener('input', function() {
             const value = this.value;
             iterationsValue.textContent = value;
             iterationsCode.textContent = value;
+            totalIterations = parseInt(value);
+            
+            if (!isRunning) {
+                counterDisplay.textContent = `Itération: 0/${value}`;
+            }
         });
         
-        // Simulation de boucle
-        let loopInterval;
-        let currentIteration = 0;
-        let totalIterations = 5;
-        
+        // Démarrer la boucle
         function startLoop() {
-            resetLoop();
+            if (isRunning) return;
+            
+            resetVisualization();
             totalIterations = parseInt(iterationsSlider.value);
             currentIteration = 0;
+            isRunning = true;
             
-            const fruits = ["🍎", "🍌", "🍊", "🍇", "🍓", "🥝", "🍍", "🥭", "🍑", "🍒"];
-            const outputDiv = document.getElementById('loopOutput');
-            outputDiv.innerHTML = '';
-            
-            // Réinitialiser la visualisation
-            document.querySelectorAll('.fruit-item').forEach(item => {
-                item.classList.remove('active');
-            });
+            loopOutput.innerHTML = `
+                <div class="output-line text-success">▶️ Boucle démarrée (${totalIterations} itérations)</div>
+            `;
             
             loopInterval = setInterval(() => {
                 if (currentIteration < totalIterations) {
                     currentIteration++;
                     
-                    // Mettre à jour l'affichage
-                    document.getElementById('counterDisplay').textContent = 
-                        `Itération: ${currentIteration}/${totalIterations}`;
+                    // Mettre à jour le compteur
+                    counterDisplay.textContent = `Itération: ${currentIteration}/${totalIterations}`;
                     
-                    // Ajouter la sortie
-                    const fruit = fruits[currentIteration - 1] || "🍏";
-                    outputDiv.innerHTML += 
-                        `<div>Itération ${currentIteration}: Traitement de ${fruit}</div>`;
+                    // Récupérer le fruit actuel
+                    const fruitIndex = (currentIteration - 1) % fruits.length;
+                    const fruit = fruits[fruitIndex];
                     
-                    // Mettre en surbrillance le fruit actuel
-                    const fruitItem = document.querySelector(`.fruit-item[data-index="${currentIteration - 1}"]`);
+                    // Ajouter à l'output
+                    const outputLine = document.createElement('div');
+                    outputLine.className = 'output-line';
+                    outputLine.innerHTML = `Itération ${currentIteration}: Traitement de ${fruit}`;
+                    loopOutput.appendChild(outputLine);
+                    
+                    // Mettre en surbrillance le fruit
+                    const fruitItem = document.querySelector(`.fruit-item[data-index="${fruitIndex}"]`);
                     if (fruitItem) {
                         fruitItem.classList.add('active');
                     }
                     
                     // Faire défiler vers le bas
-                    outputDiv.scrollTop = outputDiv.scrollHeight;
+                    loopOutput.scrollTop = loopOutput.scrollHeight;
                     
+                    // Si terminé
                     if (currentIteration === totalIterations) {
-                        outputDiv.innerHTML += `<div class="text-success"><strong>Boucle terminée !</strong></div>`;
+                        const endLine = document.createElement('div');
+                        endLine.className = 'output-line text-success';
+                        endLine.innerHTML = '✅ <strong>Boucle terminée !</strong>';
+                        loopOutput.appendChild(endLine);
+                        
                         clearInterval(loopInterval);
+                        isRunning = false;
                     }
                 }
-            }, 800);
+            }, 1000);
         }
         
+        // Réinitialiser la boucle
         function resetLoop() {
             clearInterval(loopInterval);
             currentIteration = 0;
-            document.getElementById('counterDisplay').textContent = 
-                `Itération: 0/${iterationsSlider.value}`;
-            document.getElementById('loopOutput').innerHTML = 
-                `Cliquez sur "Démarrer" pour voir la boucle en action...`;
+            isRunning = false;
             
-            // Réinitialiser la visualisation
+            counterDisplay.textContent = `Itération: 0/${iterationsSlider.value}`;
+            loopOutput.innerHTML = `
+                <div class="output-line">Prêt à démarrer...</div>
+                <div class="output-line">Définissez le nombre d'itérations</div>
+                <div class="output-line">et cliquez sur "Démarrer"</div>
+            `;
+            
+            resetVisualization();
+        }
+        
+        // Réinitialiser la visualisation
+        function resetVisualization() {
             document.querySelectorAll('.fruit-item').forEach(item => {
                 item.classList.remove('active');
             });
         }
+        
+        // Quiz interactif
+        document.querySelectorAll('.quiz-option').forEach(option => {
+            option.addEventListener('click', function() {
+                const isCorrect = this.getAttribute('data-correct') === 'true';
+                
+                // Retirer toutes les sélections
+                document.querySelectorAll('.quiz-option').forEach(opt => {
+                    opt.classList.remove('selected', 'incorrect');
+                });
+                
+                // Appliquer la sélection
+                this.classList.add('selected');
+                
+                // Marquer comme incorrect si nécessaire
+                if (!isCorrect) {
+                    this.classList.add('incorrect');
+                }
+            });
+        });
         
         // Initialiser
         resetLoop();

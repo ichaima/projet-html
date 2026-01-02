@@ -1310,3 +1310,29 @@ footer {
 .animate-in {
     animation: fadeInUp 0.6s ease forwards;
 }
+
+/* ===== CORRECTIONS NAVBAR ===== */
+
+/* Compensation pour toutes les pages */
+.page-header {
+    padding-top: 100px; /* Pour les pages de concepts */
+}
+
+/* Spécifique pour le quiz */
+.quiz-header-section {
+    padding-top: 80px; /* Espace au-dessus du quiz */
+    margin-top: 0 !important;
+}
+
+/* Pour les autres sections qui pourraient être cachées */
+.section-header {
+    scroll-margin-top: 100px; /* Pour les ancres */
+}
+
+/* Correction spécifique pour les ancres */
+#concepts,
+#quiz,
+.demo-section,
+.types-section {
+    scroll-margin-top: 80px;
+}

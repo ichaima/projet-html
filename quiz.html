@@ -3,325 +3,425 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Quiz - Code Visuel</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <title>Quiz | CodePro</title>
+    <link rel="icon" href="icon.png" type="image/png">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
     <style>
+        /* STYLES SPÉCIFIQUES AU QUIZ */
+
+        body.dark-theme {
+          padding-top: 80px !important; /* Compensation pour la navbar fixe */
+       }
         .quiz-container {
-            max-width: 800px;
+            max-width: 900px;
             margin: 0 auto;
+            background: var(--bg-card);
+            border-radius: var(--border-radius);
+            border: 1px solid var(--border-color);
+            overflow: hidden;
+        }
+        
+        .quiz-header-section {
+            padding: 3rem;
+            text-align: center;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+        }
+        
+        .quiz-stats-bar {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 1.5rem;
+            border-radius: var(--border-radius);
+            margin-top: 2rem;
+            backdrop-filter: blur(10px);
+        }
+        
+        .stat-item {
+            text-align: center;
+        }
+        
+        .stat-value {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+        
+        .stat-label {
+            font-size: 0.875rem;
+            opacity: 0.9;
+        }
+        
+        .quiz-content {
+            padding: 3rem;
         }
         
         .question-card {
-            background: white;
-            border-radius: 15px;
-            padding: 30px;
-            margin-bottom: 30px;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
-            border: none;
+            margin-bottom: 3rem;
+            animation: fadeIn 0.5s ease;
         }
         
         .question-header {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 20px;
-            padding-bottom: 15px;
-            border-bottom: 2px solid #e9ecef;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid var(--border-color);
         }
         
         .question-number {
-            background: #007bff;
+            background: var(--primary);
             color: white;
-            width: 40px;
-            height: 40px;
+            width: 50px;
+            height: 50px;
             border-radius: 50%;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-weight: bold;
+            font-weight: 700;
+            font-size: 1.25rem;
+        }
+        
+        .question-context {
+            background: var(--bg-surface);
+            padding: 0.75rem 1.5rem;
+            border-radius: 50px;
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+            font-weight: 600;
         }
         
         .question-text {
-            font-size: 1.2rem;
-            font-weight: 500;
-            margin-bottom: 25px;
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 2rem;
+            line-height: 1.4;
+        }
+        
+        .answer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
         }
         
         .answer-option {
-            background: #f8f9fa;
-            border: 2px solid #dee2e6;
-            border-radius: 10px;
-            padding: 15px;
-            margin-bottom: 15px;
+            background: var(--bg-surface);
+            border: 2px solid var(--border-color);
+            border-radius: var(--border-radius-sm);
+            padding: 1.5rem;
             cursor: pointer;
             transition: all 0.3s;
             display: flex;
             align-items: center;
+            gap: 1rem;
         }
         
         .answer-option:hover {
-            background: #e9ecef;
-            border-color: #adb5bd;
+            border-color: var(--primary);
+            transform: translateY(-2px);
         }
         
         .answer-option.selected {
-            border-color: #007bff;
-            background: #e7f1ff;
+            border-color: var(--primary);
+            background: rgba(99, 102, 241, 0.1);
         }
         
         .answer-option.correct {
-            border-color: #28a745;
-            background: #d4edda;
+            border-color: var(--success);
+            background: rgba(16, 185, 129, 0.1);
         }
         
         .answer-option.incorrect {
-            border-color: #dc3545;
-            background: #f8d7da;
+            border-color: var(--danger);
+            background: rgba(239, 68, 68, 0.1);
         }
         
         .answer-letter {
-            background: #6c757d;
-            color: white;
-            width: 35px;
-            height: 35px;
+            width: 40px;
+            height: 40px;
+            background: var(--bg-dark);
             border-radius: 50%;
             display: flex;
             align-items: center;
             justify-content: center;
-            margin-right: 15px;
-            font-weight: bold;
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: var(--text-primary);
         }
         
         .answer-option.selected .answer-letter {
-            background: #007bff;
+            background: var(--primary);
+            color: white;
         }
         
         .answer-option.correct .answer-letter {
-            background: #28a745;
+            background: var(--success);
+            color: white;
         }
         
         .answer-option.incorrect .answer-letter {
-            background: #dc3545;
+            background: var(--danger);
+            color: white;
         }
         
         .answer-text {
             flex: 1;
+            font-size: 1.1rem;
         }
         
         .quiz-progress {
-            height: 10px;
-            background: #e9ecef;
-            border-radius: 5px;
-            margin: 30px 0;
+            height: 6px;
+            background: var(--bg-surface);
+            border-radius: 3px;
+            margin: 2rem 0;
             overflow: hidden;
         }
         
         .progress-bar {
             height: 100%;
-            background: #007bff;
+            background: linear-gradient(90deg, var(--primary), var(--primary-dark));
             width: 0%;
-            transition: width 0.5s;
+            transition: width 0.5s ease;
         }
         
-        .quiz-stats {
-            background: #f8f9fa;
-            border-radius: 10px;
-            padding: 20px;
-            margin-bottom: 30px;
+        .quiz-navigation {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 3rem;
         }
         
-        .score-display {
-            font-size: 3rem;
-            font-weight: bold;
+        .quiz-feedback {
+            background: rgba(16, 185, 129, 0.1);
+            border: 1px solid var(--success);
+            border-radius: var(--border-radius-sm);
+            padding: 1.5rem;
+            margin-top: 2rem;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        .feedback-icon {
+            color: var(--success);
+            font-size: 1.5rem;
+            margin-right: 1rem;
+        }
+        
+        .result-section {
+            padding: 4rem;
             text-align: center;
-            color: #007bff;
-        }
-        
-        .result-card {
-            background: white;
-            border-radius: 15px;
-            padding: 40px;
-            text-align: center;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            animation: fadeIn 0.8s ease;
         }
         
         .result-emoji {
             font-size: 4rem;
-            margin-bottom: 20px;
+            margin-bottom: 1.5rem;
+            animation: bounce 1s ease infinite;
         }
         
-        .concept-quiz-nav {
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        .result-score {
+            font-size: 4rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin: 1rem 0;
+        }
+        
+        .result-message {
+            font-size: 1.25rem;
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .concept-filter {
             display: flex;
             justify-content: center;
-            gap: 10px;
-            margin-bottom: 30px;
+            gap: 0.5rem;
+            margin-bottom: 2rem;
             flex-wrap: wrap;
         }
         
-        .concept-quiz-btn {
-            padding: 10px 20px;
-            border: 2px solid #dee2e6;
-            border-radius: 25px;
-            background: white;
+        .filter-btn {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-color);
+            color: var(--text-secondary);
+            padding: 0.5rem 1.5rem;
+            border-radius: 50px;
+            font-size: 0.875rem;
+            font-weight: 600;
             cursor: pointer;
             transition: all 0.3s;
         }
         
-        .concept-quiz-btn.active {
-            background: #007bff;
+        .filter-btn:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+        
+        .filter-btn.active {
+            background: var(--primary);
             color: white;
-            border-color: #007bff;
+            border-color: var(--primary);
         }
         
-        .concept-quiz-btn:hover:not(.active) {
-            background: #f8f9fa;
+        .timer-display {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            font-family: 'JetBrains Mono', monospace;
         }
         
-        .timer {
-            font-size: 1.2rem;
-            font-weight: bold;
-            color: #dc3545;
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
         }
     </style>
 </head>
-<body>
-    <!-- Navigation -->
-    <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+<body class="dark-theme">
+    <!-- Navigation Pro -->
+    <nav class="navbar navbar-expand-lg fixed-top">
         <div class="container">
             <a class="navbar-brand" href="index.html">
-                <i class="fas fa-code me-2"></i>
-                <span class="brand-text">CodeVisuel</span>
+                <div class="logo">
+                    <i class="fas fa-code me-2"></i>
+                    <span class="logo-text">Code<span class="logo-highlight">Pro</span></span>
+                </div>
             </a>
+            
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
-                <span class="navbar-toggler-icon"></span>
+                <i class="fas fa-bars"></i>
             </button>
+            
             <div class="collapse navbar-collapse" id="navbarNav">
                 <ul class="navbar-nav ms-auto">
                     <li class="nav-item">
-                        <a class="nav-link" href="index.html">
-                            <i class="fas fa-home me-1"></i>Accueil
-                        </a>
+                        <a class="nav-link" href="index.html">Accueil</a>
                     </li>
                     <li class="nav-item dropdown">
-                        <a class="nav-link dropdown-toggle" href="#" id="conceptsDropdown" role="button" data-bs-toggle="dropdown">
-                            <i class="fas fa-cubes me-1"></i>Concepts
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+                            Concepts
                         </a>
                         <ul class="dropdown-menu">
-                            <li><a class="dropdown-item" href="variables.html">Variables</a></li>
-                            <li><a class="dropdown-item" href="boucles.html">Boucles</a></li>
-                            <li><a class="dropdown-item" href="fonctions.html">Fonctions</a></li>
-                            <li><a class="dropdown-item" href="conditions.html">Conditions</a></li>
+                            <li><a class="dropdown-item" href="variables.html"><i class="fas fa-cube me-2"></i>Variables</a></li>
+                            <li><a class="dropdown-item" href="boucles.html"><i class="fas fa-infinity me-2"></i>Boucles</a></li>
+                            <li><a class="dropdown-item" href="fonctions.html"><i class="fas fa-cogs me-2"></i>Fonctions</a></li>
+                            <li><a class="dropdown-item" href="conditions.html"><i class="fas fa-code-branch me-2"></i>Conditions</a></li>
                         </ul>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link active" href="quiz.html">
-                            <i class="fas fa-gamepad me-1"></i>Quiz
-                        </a>
+                        <a class="nav-link active" href="quiz.html">Quiz</a>
                     </li>
                 </ul>
             </div>
         </div>
     </nav>
 
-    <!-- Header -->
-    <section class="page-header py-5 mt-5">
+    <!-- Quiz Header -->
+    <section class="quiz-header-section">
         <div class="container">
-            <div class="row align-items-center">
-                <div class="col-lg-8">
-                    <h1 class="display-5 fw-bold">
-                        <i class="fas fa-gamepad text-primary me-3"></i>
-                        Quiz Interactif
-                    </h1>
-                    <p class="lead">Testez vos connaissances avec ce quiz sur les concepts de programmation</p>
+            <h1 class="display-5 fw-bold mb-3">Quiz CodePro</h1>
+            <p class="lead mb-0">Testez vos connaissances sur la programmation</p>
+            
+            <div class="quiz-stats-bar">
+                <div class="stat-item">
+                    <div class="stat-value" id="correctCount">0</div>
+                    <div class="stat-label">Correctes</div>
                 </div>
-                <div class="col-lg-4 text-lg-end">
-                    <div class="quiz-stats">
-                        <div class="row text-center">
-                            <div class="col-4">
-                                <div class="fs-4 fw-bold" id="correctCount">0</div>
-                                <small>Correctes</small>
-                            </div>
-                            <div class="col-4">
-                                <div class="fs-4 fw-bold" id="totalCount">0</div>
-                                <small>Questions</small>
-                            </div>
-                            <div class="col-4">
-                                <div class="timer" id="timer">∞</div>
-                                <small>Temps</small>
-                            </div>
-                        </div>
-                    </div>
+                <div class="stat-item">
+                    <div class="stat-value" id="questionCount">1/10</div>
+                    <div class="stat-label">Questions</div>
+                </div>
+                <div class="stat-item">
+                    <div class="timer-display" id="timer">00:00</div>
+                    <div class="stat-label">Temps</div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Sélection du type de quiz -->
-    <section class="quiz-selection py-4 bg-light">
+    <!-- Concept Filter -->
+    <section class="py-4">
         <div class="container">
-            <h4 class="text-center mb-4">Choisissez un thème :</h4>
-            <div class="concept-quiz-nav">
-                <div class="concept-quiz-btn active" data-concept="all">
-                    <i class="fas fa-globe me-2"></i>Tous les concepts
+            <div class="concept-filter">
+                <div class="filter-btn active" data-concept="all">
+                    Tous les concepts
                 </div>
-                <div class="concept-quiz-btn" data-concept="variables">
-                    <i class="fas fa-box-open me-2"></i>Variables
+                <div class="filter-btn" data-concept="variables">
+                    <i class="fas fa-cube me-2"></i>Variables
                 </div>
-                <div class="concept-quiz-btn" data-concept="boucles">
-                    <i class="fas fa-retweet me-2"></i>Boucles
+                <div class="filter-btn" data-concept="boucles">
+                    <i class="fas fa-infinity me-2"></i>Boucles
                 </div>
-                <div class="concept-quiz-btn" data-concept="fonctions">
-                    <i class="fas fa-industry me-2"></i>Fonctions
+                <div class="filter-btn" data-concept="fonctions">
+                    <i class="fas fa-cogs me-2"></i>Fonctions
                 </div>
-                <div class="concept-quiz-btn" data-concept="conditions">
+                <div class="filter-btn" data-concept="conditions">
                     <i class="fas fa-code-branch me-2"></i>Conditions
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Zone de quiz -->
-    <section class="quiz-area py-5">
+    <!-- Quiz Content -->
+    <section class="py-5">
         <div class="container">
             <div class="quiz-container">
-                <!-- Barre de progression -->
+                <!-- Progress Bar -->
                 <div class="quiz-progress">
                     <div class="progress-bar" id="quizProgress"></div>
                 </div>
                 
-                <!-- Conteneur des questions -->
-                <div id="questionsContainer">
-                    <!-- Les questions seront générées ici par JavaScript -->
+                <!-- Questions Container -->
+                <div id="questionsContainer" class="quiz-content">
+                    <!-- Les questions seront injectées ici -->
                 </div>
                 
-                <!-- Contrôles de navigation -->
-                <div class="quiz-controls d-flex justify-content-between">
-                    <button class="btn btn-outline-primary" id="prevBtn" disabled>
+                <!-- Quiz Navigation -->
+                <div class="quiz-navigation p-4 border-top">
+                    <button class="btn btn-outline" id="prevBtn" disabled>
                         <i class="fas fa-arrow-left me-2"></i>Précédent
                     </button>
                     
                     <button class="btn btn-primary" id="nextBtn">
-                        Question suivante<i class="fas fa-arrow-right ms-2"></i>
+                        Suivant<i class="fas fa-arrow-right ms-2"></i>
                     </button>
                 </div>
                 
-                <!-- Résultat final (caché initialement) -->
-                <div class="result-card mt-5 d-none" id="resultCard">
+                <!-- Results Section (hidden initially) -->
+                <div id="resultSection" class="result-section d-none">
                     <div class="result-emoji" id="resultEmoji">🎉</div>
-                    <h2 id="resultTitle">Quiz Terminé !</h2>
-                    <div class="score-display mb-4">
-                        <span id="finalScore">0</span>/<span id="totalQuestions">0</span>
-                    </div>
-                    <p class="lead" id="resultMessage">Vous avez bien compris les concepts de base !</p>
+                    <h2 class="mb-3" id="resultTitle">Quiz Terminé !</h2>
                     
-                    <div class="d-flex justify-content-center gap-3 mt-4">
+                    <div class="result-score">
+                        <span id="finalScore">0</span>/<span id="totalQuestions">10</span>
+                    </div>
+                    
+                    <p class="result-message" id="resultMessage">
+                        Vous avez bien compris les concepts de base !
+                    </p>
+                    
+                    <div class="d-flex justify-content-center gap-3">
                         <button class="btn btn-primary" onclick="restartQuiz()">
                             <i class="fas fa-redo me-2"></i>Recommencer
                         </button>
-                        <a href="index.html" class="btn btn-outline-primary">
+                        <a href="index.html" class="btn btn-outline">
                             <i class="fas fa-home me-2"></i>Retour à l'accueil
                         </a>
                     </div>
@@ -331,21 +431,30 @@
     </section>
 
     <!-- Footer -->
-    <footer class="bg-dark text-white py-4">
+    <footer>
         <div class="container">
-            <div class="row">
-                <div class="col-md-6">
-                    <h5><i class="fas fa-code me-2"></i>CodeVisuel</h5>
-                    <p class="mb-0">Apprendre la programmation visuellement</p>
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <div class="logo">
+                        <i class="fas fa-code me-2"></i>
+                        <span class="logo-text">Code<span class="logo-highlight">Pro</span></span>
+                    </div>
+                    <p class="footer-text">Programmation visuelle & éducative</p>
                 </div>
-                <div class="col-md-6 text-md-end">
-                    <p class="mb-0">Projet éducatif - HTML/CSS/Bootstrap</p>
+                <div class="footer-links">
+                    <a href="index.html">Accueil</a>
+                    <a href="quiz.html">Quiz</a>
+                    <a href="variables.html">Variables</a>
+                    <a href="boucles.html">Boucles</a>
                 </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 CodePro. Projet éducatif - HTML/CSS/Bootstrap</p>
             </div>
         </div>
     </footer>
 
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
     <script>
         // Base de données des questions
         const quizData = {
@@ -480,6 +589,7 @@
         let currentConcept = 'all';
         let startTime = new Date();
         let timerInterval;
+        let questions = quizData['all'];
 
         // Initialiser le quiz
         function initQuiz() {
@@ -492,14 +602,15 @@
             document.getElementById('prevBtn').addEventListener('click', prevQuestion);
             document.getElementById('nextBtn').addEventListener('click', nextQuestion);
             
-            // Gérer les boutons de sélection de concept
-            document.querySelectorAll('.concept-quiz-btn').forEach(btn => {
+            // Gérer les filtres de concept
+            document.querySelectorAll('.filter-btn').forEach(btn => {
                 btn.addEventListener('click', function() {
-                    document.querySelectorAll('.concept-quiz-btn').forEach(b => b.classList.remove('active'));
+                    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
                     this.classList.add('active');
                     currentConcept = this.getAttribute('data-concept');
                     currentQuestion = 0;
                     selectedAnswers = {};
+                    questions = quizData[currentConcept] || quizData['all'];
                     initQuiz();
                 });
             });
@@ -508,8 +619,6 @@
         // Afficher les questions
         function renderQuestions() {
             const container = document.getElementById('questionsContainer');
-            const questions = quizData[currentConcept] || quizData['all'];
-            
             container.innerHTML = '';
             
             questions.forEach((q, index) => {
@@ -523,10 +632,15 @@
                 questionDiv.innerHTML = `
                     <div class="question-header">
                         <div class="question-number">${index + 1}</div>
-                        <div class="badge bg-secondary">${q.concept.toUpperCase()}</div>
+                        <div class="question-context">
+                            <i class="fas fa-${getConceptIcon(q.concept)} me-2"></i>
+                            ${q.concept.toUpperCase()}
+                        </div>
                     </div>
+                    
                     <div class="question-text">${q.question}</div>
-                    <div class="answers">
+                    
+                    <div class="answer-grid">
                         ${q.answers.map((answer, i) => `
                             <div class="answer-option ${selectedAnswer === i ? 'selected' : ''} 
                                 ${isAnswered && selectedAnswer === i ? (answer.correct ? 'correct' : 'incorrect') : ''}
@@ -535,7 +649,7 @@
                                 <div class="answer-letter">${String.fromCharCode(65 + i)}</div>
                                 <div class="answer-text">${answer.text}</div>
                                 ${isAnswered ? `
-                                    <div class="answer-status ms-2">
+                                    <div class="answer-status">
                                         ${answer.correct ? '<i class="fas fa-check text-success"></i>' : 
                                           selectedAnswer === i ? '<i class="fas fa-times text-danger"></i>' : ''}
                                     </div>
@@ -543,10 +657,17 @@
                             </div>
                         `).join('')}
                     </div>
+                    
                     ${isAnswered ? `
-                        <div class="alert alert-info mt-3">
-                            <i class="fas fa-info-circle me-2"></i>
-                            ${q.explanation}
+                        <div class="quiz-feedback">
+                            <div class="d-flex align-items-start">
+                                <div class="feedback-icon">
+                                    <i class="fas fa-info-circle"></i>
+                                </div>
+                                <div>
+                                    <strong>Explication :</strong> ${q.explanation}
+                                </div>
+                            </div>
                         </div>
                     ` : ''}
                 `;
@@ -557,12 +678,23 @@
             updateNavigationButtons();
         }
 
+        // Obtenir l'icône du concept
+        function getConceptIcon(concept) {
+            const icons = {
+                'variables': 'cube',
+                'boucles': 'infinity',
+                'fonctions': 'cogs',
+                'conditions': 'code-branch'
+            };
+            return icons[concept] || 'code';
+        }
+
         // Sélectionner une réponse
         function selectAnswer(questionIndex, answerIndex) {
             selectedAnswers[questionIndex] = answerIndex;
             
             // Mettre à jour l'affichage
-            const question = quizData[currentConcept][questionIndex];
+            const question = questions[questionIndex];
             const isCorrect = question.answers[answerIndex].correct;
             
             if (isCorrect && !question.answered) {
@@ -585,8 +717,6 @@
 
         // Question suivante
         function nextQuestion() {
-            const questions = quizData[currentConcept] || quizData['all'];
-            
             if (currentQuestion < questions.length - 1) {
                 currentQuestion++;
                 renderQuestions();
@@ -597,7 +727,6 @@
 
         // Mettre à jour les boutons de navigation
         function updateNavigationButtons() {
-            const questions = quizData[currentConcept] || quizData['all'];
             const prevBtn = document.getElementById('prevBtn');
             const nextBtn = document.getElementById('nextBtn');
             
@@ -606,20 +735,21 @@
             if (currentQuestion === questions.length - 1) {
                 nextBtn.innerHTML = 'Terminer le quiz<i class="fas fa-flag-checkered ms-2"></i>';
             } else {
-                nextBtn.innerHTML = 'Question suivante<i class="fas fa-arrow-right ms-2"></i>';
+                nextBtn.innerHTML = 'Suivant<i class="fas fa-arrow-right ms-2"></i>';
             }
         }
 
         // Mettre à jour la progression
         function updateProgress() {
-            const questions = quizData[currentConcept] || quizData['all'];
             const progress = ((currentQuestion + 1) / questions.length) * 100;
             document.getElementById('quizProgress').style.width = `${progress}%`;
+            
+            // Mettre à jour le compteur de questions
+            document.getElementById('questionCount').textContent = `${currentQuestion + 1}/${questions.length}`;
         }
 
         // Mettre à jour les statistiques
         function updateStats() {
-            const questions = quizData[currentConcept] || quizData['all'];
             const answered = Object.keys(selectedAnswers).length;
             
             // Compter les réponses correctes
@@ -632,7 +762,6 @@
             });
             
             document.getElementById('correctCount').textContent = correct;
-            document.getElementById('totalCount').textContent = answered;
         }
 
         // Timer
@@ -654,7 +783,6 @@
         function finishQuiz() {
             clearInterval(timerInterval);
             
-            const questions = quizData[currentConcept] || quizData['all'];
             const totalQuestions = questions.length;
             const percentage = Math.round((score / totalQuestions) * 100);
             
@@ -682,10 +810,10 @@
             // Afficher les résultats
             document.getElementById('questionsContainer').classList.add('d-none');
             document.getElementById('quizProgress').parentElement.classList.add('d-none');
-            document.querySelector('.quiz-controls').classList.add('d-none');
+            document.querySelector('.quiz-navigation').classList.add('d-none');
             
-            const resultCard = document.getElementById('resultCard');
-            resultCard.classList.remove('d-none');
+            const resultSection = document.getElementById('resultSection');
+            resultSection.classList.remove('d-none');
             
             document.getElementById('resultEmoji').textContent = emoji;
             document.getElementById('resultTitle').textContent = title;
@@ -700,7 +828,7 @@
             const seconds = diff % 60;
             
             document.getElementById('resultMessage').innerHTML += 
-                `<br><small class="text-muted">Temps: ${minutes}min ${seconds}sec</small>`;
+                `<br><small class="text-muted mt-2 d-block">Temps total: ${minutes}min ${seconds}sec</small>`;
         }
 
         // Recommencer le quiz
@@ -712,8 +840,8 @@
             // Réinitialiser l'affichage
             document.getElementById('questionsContainer').classList.remove('d-none');
             document.getElementById('quizProgress').parentElement.classList.remove('d-none');
-            document.querySelector('.quiz-controls').classList.remove('d-none');
-            document.getElementById('resultCard').classList.add('d-none');
+            document.querySelector('.quiz-navigation').classList.remove('d-none');
+            document.getElementById('resultSection').classList.add('d-none');
             
             initQuiz();
         }
