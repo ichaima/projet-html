@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CodePro | Apprenez visuellement</title>
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <!-- Style personnalisé -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="dark-theme">
+    <!-- Navigation Minimaliste -->
+    <nav class="navbar navbar-expand-lg fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <div class="logo">
+                    <i class="fas fa-code me-2"></i>
+                    <span class="logo-text">Code<span class="logo-highlight">Pro</span></span>
+                </div>
+            </a>
+            
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <i class="fas fa-bars"></i>
+            </button>
+            
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="index.html">Accueil</a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+                            Concepts
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="variables.html"><i class="fas fa-cube me-2"></i>Variables</a></li>
+                            <li><a class="dropdown-item" href="boucles.html"><i class="fas fa-infinity me-2"></i>Boucles</a></li>
+                            <li><a class="dropdown-item" href="fonctions.html"><i class="fas fa-cogs me-2"></i>Fonctions</a></li>
+                            <li><a class="dropdown-item" href="conditions.html"><i class="fas fa-code-branch me-2"></i>Conditions</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="quiz.html">Quiz</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section Épurée -->
+    <section class="hero-section">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6">
+                    <div class="hero-content">
+                        <div class="badge-container">
+                            <span class="badge bg-gradient">Nouveau</span>
+                            <span class="badge bg-outline">Éducatif</span>
+                        </div>
+                        <h1 class="display-4 fw-bold mt-4">
+                            Programmez avec <span class="text-gradient">clarté</span>
+                        </h1>
+                        <p class="lead mt-3">
+                            Transformez des concepts complexes en représentations visuelles intuitives.
+                            Une approche unique pour maîtriser la programmation.
+                        </p>
+                        <div class="hero-buttons mt-4">
+                            <a href="#concepts" class="btn btn-primary btn-lg me-3">
+                                <i class="fas fa-play-circle me-2"></i>Explorer
+                            </a>
+                            <a href="quiz.html" class="btn btn-outline-light btn-lg">
+                                <i class="fas fa-brain me-2"></i>Quiz
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="hero-visual">
+                        <div class="code-visual">
+                            <div class="code-line animate">
+                                <span class="keyword">let</span> 
+                                <span class="variable">comprehension</span> 
+                                <span class="operator">=</span> 
+                                <span class="string">"visuelle"</span>
+                            </div>
+                            <div class="code-line animate" style="animation-delay: 0.2s">
+                                <span class="keyword">function</span> 
+                                <span class="function">apprendre</span>() {
+                            </div>
+                            <div class="code-line animate" style="animation-delay: 0.4s">
+                                <span class="indent"></span>
+                                <span class="keyword">return</span> 
+                                <span class="string">"intuitive"</span>
+                            </div>
+                            <div class="code-line animate" style="animation-delay: 0.6s">
+                                }
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Stats Bar -->
+        <div class="stats-bar">
+            <div class="container">
+                <div class="row text-center">
+                    <div class="col-md-3">
+                        <div class="stat">
+                            <h3>4</h3>
+                            <p>Concepts Clés</p>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="stat">
+                            <h3>10+</h3>
+                            <p>Visualisations</p>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="stat">
+                            <h3>∞</h3>
+                            <p>Interactions</p>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="stat">
+                            <h3>100%</h3>
+                            <p>Pratique</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Concepts Section -->
+    <section id="concepts" class="concepts-section">
+        <div class="container">
+            <div class="section-header text-center">
+                <h2 class="section-title">Concepts Fondamentaux</h2>
+                <p class="section-subtitle">Découvrez chaque concept à travers son analogie visuelle</p>
+            </div>
+            
+            <div class="concepts-grid">
+                <!-- Variable Card -->
+                <div class="concept-card" onclick="window.location.href='variables.html'">
+                    <div class="card-icon">
+                        <i class="fas fa-cube"></i>
+                    </div>
+                    <div class="card-content">
+                        <h4>Variables</h4>
+                        <p>Comme des contenants étiquetés</p>
+                        <div class="visual-preview">
+                            <div class="var-box">x = 5</div>
+                            <div class="var-box">nom = "Alice"</div>
+                        </div>
+                        <div class="card-footer">
+                            <span class="badge concept-badge">Stockage</span>
+                            <i class="fas fa-arrow-right"></i>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Boucles Card -->
+                <div class="concept-card" onclick="window.location.href='boucles.html'">
+                    <div class="card-icon">
+                        <i class="fas fa-infinity"></i>
+                    </div>
+                    <div class="card-content">
+                        <h4>Boucles</h4>
+                        <p>Comme un cycle répétitif</p>
+                        <div class="visual-preview">
+                            <div class="loop-visual">
+                                <div class="loop-circle"></div>
+                            </div>
+                        </div>
+                        <div class="card-footer">
+                            <span class="badge concept-badge">Répétition</span>
+                            <i class="fas fa-arrow-right"></i>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Fonctions Card -->
+                <div class="concept-card" onclick="window.location.href='fonctions.html'">
+                    <div class="card-icon">
+                        <i class="fas fa-cogs"></i>
+                    </div>
+                    <div class="card-content">
+                        <h4>Fonctions</h4>
+                        <p>Comme une machine transformatrice</p>
+                        <div class="visual-preview">
+                            <div class="function-visual">
+                                <div class="input">→</div>
+                                <div class="machine">⚙️</div>
+                                <div class="output">→</div>
+                            </div>
+                        </div>
+                        <div class="card-footer">
+                            <span class="badge concept-badge">Transformation</span>
+                            <i class="fas fa-arrow-right"></i>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Conditions Card -->
+                <div class="concept-card" onclick="window.location.href='conditions.html'">
+                    <div class="card-icon">
+                        <i class="fas fa-code-branch"></i>
+                    </div>
+                    <div class="card-content">
+                        <h4>Conditions</h4>
+                        <p>Comme des choix décisionnels</p>
+                        <div class="visual-preview">
+                            <div class="condition-visual">
+                                <div class="decision">?</div>
+                            </div>
+                        </div>
+                        <div class="card-footer">
+                            <span class="badge concept-badge">Décision</span>
+                            <i class="fas fa-arrow-right"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="container">
+            <div class="cta-card">
+                <div class="row align-items-center">
+                    <div class="col-lg-8">
+                        <h2>Prêt à maîtriser la programmation ?</h2>
+                        <p>Commencez votre voyage avec notre quiz interactif</p>
+                    </div>
+                    <div class="col-lg-4 text-lg-end">
+                        <a href="quiz.html" class="btn btn-primary btn-lg">
+                            <i class="fas fa-gamepad me-2"></i>Démarrer le Quiz
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer Minimaliste -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <div class="logo">
+                        <i class="fas fa-code me-2"></i>
+                        <span class="logo-text">Code<span class="logo-highlight">Pro</span></span>
+                    </div>
+                    <p class="footer-text">Programmation visuelle & éducative</p>
+                </div>
+                <div class="footer-links">
+                    <a href="index.html">Accueil</a>
+                    <a href="quiz.html">Quiz</a>
+                    <a href="variables.html">Variables</a>
+                    <a href="boucles.html">Boucles</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 CodePro. Projet éducatif - HTML/CSS/Bootstrap</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Animation au scroll
+        document.addEventListener('DOMContentLoaded', function() {
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('animate-in');
+                    }
+                });
+            }, observerOptions);
+
+            // Observer les cartes de concepts
+            document.querySelectorAll('.concept-card').forEach(card => {
+                observer.observe(card);
+            });
+        });
+    </script>
+</body>
+</html>

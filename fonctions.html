@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fonctions - Code Visuel</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .factory-visual {
+            background: #f8f9fa;
+            border-radius: 15px;
+            padding: 30px;
+            text-align: center;
+            margin: 20px 0;
+            position: relative;
+        }
+        
+        .factory-icon {
+            font-size: 4rem;
+            color: #6c757d;
+            margin-bottom: 20px;
+        }
+        
+        .input-area, .output-area {
+            display: inline-block;
+            padding: 15px;
+            background: white;
+            border-radius: 10px;
+            border: 2px dashed #dee2e6;
+            min-width: 150px;
+            margin: 0 20px;
+        }
+        
+        .input-area { border-color: #28a745; }
+        .output-area { border-color: #007bff; }
+        
+        .arrow {
+            font-size: 2rem;
+            color: #6c757d;
+            display: inline-block;
+            margin: 0 10px;
+        }
+        
+        .function-examples {
+            background: #e9ecef;
+            border-radius: 10px;
+            padding: 20px;
+            margin-top: 30px;
+        }
+        
+        .function-call {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 10px 0;
+            border-left: 4px solid #007bff;
+        }
+        
+        .parameter-controls {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .result-display {
+            background: #d4edda;
+            border-radius: 10px;
+            padding: 20px;
+            font-size: 1.5rem;
+            font-weight: bold;
+            text-align: center;
+            margin-top: 20px;
+            min-height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <i class="fas fa-code me-2"></i>
+                <span class="brand-text">CodeVisuel</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">
+                            <i class="fas fa-home me-1"></i>Accueil
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="variables.html">
+                            <i class="fas fa-box-open me-1"></i>Variables
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="boucles.html">
+                            <i class="fas fa-retweet me-1"></i>Boucles
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="fonctions.html">
+                            <i class="fas fa-industry me-1"></i>Fonctions
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="conditions.html">
+                            <i class="fas fa-code-branch me-1"></i>Conditions
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="quiz.html">
+                            <i class="fas fa-gamepad me-1"></i>Quiz
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header -->
+    <section class="page-header py-5 mt-5">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6">
+                    <h1 class="display-5 fw-bold">
+                        <i class="fas fa-industry text-primary me-3"></i>
+                        Fonctions
+                    </h1>
+                    <p class="lead">Comprendre les fonctions comme des usines qui transforment</p>
+                    <div class="badge bg-primary fs-6 mb-3">Transformation</div>
+                </div>
+                <div class="col-lg-6 text-lg-end">
+                    <div class="breadcrumb">
+                        <a href="index.html">Accueil</a> > 
+                        <span class="text-muted">Fonctions</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Analogie Visuelle -->
+    <section class="analogy-section py-5 bg-light">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-8 mx-auto text-center">
+                    <h2 class="mb-4">Analogie Visuelle</h2>
+                    <p class="mb-5">Une fonction est comme une <strong>usine</strong> qui prend des matières premières et produit un résultat.</p>
+                    
+                    <div class="factory-visual">
+                        <div class="factory-icon">
+                            🏭
+                        </div>
+                        
+                        <div class="factory-process">
+                            <div class="input-area">
+                                <h5 class="text-success">Entrées</h5>
+                                <div class="input-values">
+                                    <div class="value">3</div>
+                                    <div class="value">5</div>
+                                </div>
+                            </div>
+                            
+                            <div class="arrow">→</div>
+                            
+                            <div class="factory-name">
+                                <h4>Fonction MULTIPLIER</h4>
+                                <p class="text-muted">Usine de multiplication</p>
+                            </div>
+                            
+                            <div class="arrow">→</div>
+                            
+                            <div class="output-area">
+                                <h5 class="text-primary">Sortie</h5>
+                                <div class="output-value">15</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="code-block mt-4">
+<pre><code>// Définition de la fonction
+function multiplier(a, b) {
+    return a * b;  // Transformation
+}
+
+// Appel de la fonction
+let resultat = multiplier(3, 5);
+// resultat = 15</code></pre>
+                    </div>
+                    
+                    <div class="alert alert-info mt-4">
+                        <i class="fas fa-lightbulb me-2"></i>
+                        <strong>Astuce :</strong> Les fonctions permettent de réutiliser du code sans le répéter
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Exemples de Fonctions -->
+    <section class="examples-section py-5">
+        <div class="container">
+            <h2 class="text-center mb-5">Exemples de Fonctions</h2>
+            
+            <div class="row">
+                <div class="col-md-4">
+                    <div class="function-example-card">
+                        <div class="function-icon">
+                            <i class="fas fa-calculator"></i>
+                        </div>
+                        <h4>Calculatrice</h4>
+                        <p>Transforme des nombres en résultat</p>
+                        <div class="code-example-small">
+<pre><code>function addition(x, y) {
+    return x + y;
+}</code></pre>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-4">
+                    <div class="function-example-card">
+                        <div class="function-icon">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                        <h4>Validation</h4>
+                        <p>Vérifie si une donnée est valide</p>
+                        <div class="code-example-small">
+<pre><code>function estMajeur(age) {
+    return age >= 18;
+}</code></pre>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-4">
+                    <div class="function-example-card">
+                        <div class="function-icon">
+                            <i class="fas fa-cogs"></i>
+                        </div>
+                        <h4>Transformation</h4>
+                        <p>Change le format des données</p>
+                        <div class="code-example-small">
+<pre><code>function enMajuscules(texte) {
+    return texte.toUpperCase();
+}</code></pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Simulation Interactive -->
+    <section class="interactive-section py-5 bg-light">
+        <div class="container">
+            <h2 class="text-center mb-5">Créer Votre Fonction</h2>
+            
+            <div class="row">
+                <div class="col-lg-6">
+                    <div class="parameter-controls">
+                        <h4 class="mb-4">Configurez la fonction de calcul</h4>
+                        
+                        <div class="mb-3">
+                            <label class="form-label">Type d'opération :</label>
+                            <select class="form-select" id="operationSelect">
+                                <option value="add">Addition (+)</option>
+                                <option value="subtract">Soustraction (-)</option>
+                                <option value="multiply">Multiplication (×)</option>
+                                <option value="divide">Division (÷)</option>
+                            </select>
+                        </div>
+                        
+                        <div class="row mb-3">
+                            <div class="col">
+                                <label class="form-label">Premier nombre :</label>
+                                <input type="number" class="form-control" id="num1" value="10">
+                            </div>
+                            <div class="col">
+                                <label class="form-label">Deuxième nombre :</label>
+                                <input type="number" class="form-control" id="num2" value="5">
+                            </div>
+                        </div>
+                        
+                        <button class="btn btn-primary w-100" onclick="executeFunction()">
+                            <i class="fas fa-play me-2"></i>Exécuter la fonction
+                        </button>
+                        
+                        <div class="result-display mt-3" id="functionResult">
+                            Résultat s'affichera ici...
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-6">
+                    <div class="code-visualization">
+                        <h4 class="mb-4">Visualisation du code :</h4>
+                        
+                        <div class="code-block-large">
+<pre><code id="functionCode">function calculer(a, b, operation) {
+    if (operation === "add") {
+        return a + b;
+    } else if (operation === "subtract") {
+        return a - b;
+    } else if (operation === "multiply") {
+        return a * b;
+    } else if (operation === "divide") {
+        return a / b;
+    }
+}
+
+// Appel de la fonction
+let resultat = calculer(10, 5, "add");
+// resultat = 15</code></pre>
+                        </div>
+                        
+                        <div class="function-calls mt-4">
+                            <h5>Appels de fonction :</h5>
+                            <div class="function-call">
+                                <code>calculer(10, 5, "add")</code> → <span class="text-success">15</span>
+                            </div>
+                            <div class="function-call">
+                                <code>calculer(10, 5, "multiply")</code> → <span class="text-success">50</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Avantages des Fonctions -->
+    <section class="benefits-section py-5">
+        <div class="container">
+            <h2 class="text-center mb-5">Pourquoi utiliser des fonctions ?</h2>
+            
+            <div class="row">
+                <div class="col-md-3">
+                    <div class="benefit-card text-center">
+                        <div class="benefit-icon bg-primary">
+                            <i class="fas fa-recycle"></i>
+                        </div>
+                        <h5>Réutilisation</h5>
+                        <p>Écrire une fois, utiliser plusieurs fois</p>
+                    </div>
+                </div>
+                
+                <div class="col-md-3">
+                    <div class="benefit-card text-center">
+                        <div class="benefit-icon bg-success">
+                            <i class="fas fa-tasks"></i>
+                        </div>
+                        <h5>Modularité</h5>
+                        <p>Diviser un gros problème en petits morceaux</p>
+                    </div>
+                </div>
+                
+                <div class="col-md-3">
+                    <div class="benefit-card text-center">
+                        <div class="benefit-icon bg-warning">
+                            <i class="fas fa-file-code"></i>
+                        </div>
+                        <h5>Lisibilité</h5>
+                        <p>Code plus clair et organisé</p>
+                    </div>
+                </div>
+                
+                <div class="col-md-3">
+                    <div class="benefit-card text-center">
+                        <div class="benefit-icon bg-info">
+                            <i class="fas fa-bug"></i>
+                        </div>
+                        <h5>Débogage</h5>
+                        <p>Plus facile de trouver et corriger les erreurs</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Navigation -->
+    <section class="concept-navigation py-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-6 text-start">
+                    <a href="boucles.html" class="btn btn-outline-primary">
+                        <i class="fas fa-arrow-left me-2"></i>
+                        Boucles
+                    </a>
+                </div>
+                <div class="col-6 text-end">
+                    <a href="conditions.html" class="btn btn-primary">
+                        Suivant : Conditions
+                        <i class="fas fa-arrow-right ms-2"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-4">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6">
+                    <h5><i class="fas fa-code me-2"></i>CodeVisuel</h5>
+                    <p class="mb-0">Apprendre la programmation visuellement</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <p class="mb-0">Projet éducatif - HTML/CSS/Bootstrap</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Mettre à jour le code affiché
+        function updateFunctionCode() {
+            const operation = document.getElementById('operationSelect').value;
+            const num1 = document.getElementById('num1').value;
+            const num2 = document.getElementById('num2').value;
+            
+            const operationNames = {
+                'add': 'addition',
+                'subtract': 'soustraction',
+                'multiply': 'multiplication',
+                'divide': 'division'
+            };
+            
+            const operationSymbols = {
+                'add': '+',
+                'subtract': '-',
+                'multiply': '*',
+                'divide': '/'
+            };
+            
+            const code = `function calculer(a, b, operation) {
+    if (operation === "add") {
+        return a + b;      // ${operationNames[operation]}
+    } else if (operation === "subtract") {
+        return a - b;
+    } else if (operation === "multiply") {
+        return a * b;
+    } else if (operation === "divide") {
+        return a / b;
+    }
+}
+
+// Appel de la fonction
+let resultat = calculer(${num1}, ${num2}, "${operation}");
+// Résultat: ${num1} ${operationSymbols[operation]} ${num2}`;
+            
+            document.getElementById('functionCode').textContent = code;
+        }
+        
+        // Exécuter la fonction
+        function executeFunction() {
+            const operation = document.getElementById('operationSelect').value;
+            const num1 = parseFloat(document.getElementById('num1').value);
+            const num2 = parseFloat(document.getElementById('num2').value);
+            
+            let result;
+            let operationSymbol;
+            
+            switch(operation) {
+                case 'add':
+                    result = num1 + num2;
+                    operationSymbol = '+';
+                    break;
+                case 'subtract':
+                    result = num1 - num2;
+                    operationSymbol = '-';
+                    break;
+                case 'multiply':
+                    result = num1 * num2;
+                    operationSymbol = '×';
+                    break;
+                case 'divide':
+                    result = num2 !== 0 ? num1 / num2 : 'Erreur: division par zéro';
+                    operationSymbol = '÷';
+                    break;
+            }
+            
+            const resultDiv = document.getElementById('functionResult');
+            if (typeof result === 'number') {
+                resultDiv.innerHTML = `
+                    <div class="text-center">
+                        <div class="fs-6 text-muted">${num1} ${operationSymbol} ${num2} =</div>
+                        <div class="display-4 text-primary">${result}</div>
+                    </div>
+                `;
+            } else {
+                resultDiv.innerHTML = `
+                    <div class="text-center text-danger">
+                        <i class="fas fa-exclamation-triangle"></i>
+                        <div class="mt-2">${result}</div>
+                    </div>
+                `;
+            }
+            
+            // Mettre à jour le code
+            updateFunctionCode();
+        }
+        
+        // Mettre à jour le code quand les paramètres changent
+        document.getElementById('operationSelect').addEventListener('change', updateFunctionCode);
+        document.getElementById('num1').addEventListener('input', updateFunctionCode);
+        document.getElementById('num2').addEventListener('input', updateFunctionCode);
+        
+        // Initialiser
+        updateFunctionCode();
+    </script>
+</body>
+</html>

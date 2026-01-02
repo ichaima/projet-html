@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz - Code Visuel</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .quiz-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .question-card {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            border: none;
+        }
+        
+        .question-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #e9ecef;
+        }
+        
+        .question-number {
+            background: #007bff;
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+        
+        .question-text {
+            font-size: 1.2rem;
+            font-weight: 500;
+            margin-bottom: 25px;
+        }
+        
+        .answer-option {
+            background: #f8f9fa;
+            border: 2px solid #dee2e6;
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 15px;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+        }
+        
+        .answer-option:hover {
+            background: #e9ecef;
+            border-color: #adb5bd;
+        }
+        
+        .answer-option.selected {
+            border-color: #007bff;
+            background: #e7f1ff;
+        }
+        
+        .answer-option.correct {
+            border-color: #28a745;
+            background: #d4edda;
+        }
+        
+        .answer-option.incorrect {
+            border-color: #dc3545;
+            background: #f8d7da;
+        }
+        
+        .answer-letter {
+            background: #6c757d;
+            color: white;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            font-weight: bold;
+        }
+        
+        .answer-option.selected .answer-letter {
+            background: #007bff;
+        }
+        
+        .answer-option.correct .answer-letter {
+            background: #28a745;
+        }
+        
+        .answer-option.incorrect .answer-letter {
+            background: #dc3545;
+        }
+        
+        .answer-text {
+            flex: 1;
+        }
+        
+        .quiz-progress {
+            height: 10px;
+            background: #e9ecef;
+            border-radius: 5px;
+            margin: 30px 0;
+            overflow: hidden;
+        }
+        
+        .progress-bar {
+            height: 100%;
+            background: #007bff;
+            width: 0%;
+            transition: width 0.5s;
+        }
+        
+        .quiz-stats {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .score-display {
+            font-size: 3rem;
+            font-weight: bold;
+            text-align: center;
+            color: #007bff;
+        }
+        
+        .result-card {
+            background: white;
+            border-radius: 15px;
+            padding: 40px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .result-emoji {
+            font-size: 4rem;
+            margin-bottom: 20px;
+        }
+        
+        .concept-quiz-nav {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+        
+        .concept-quiz-btn {
+            padding: 10px 20px;
+            border: 2px solid #dee2e6;
+            border-radius: 25px;
+            background: white;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .concept-quiz-btn.active {
+            background: #007bff;
+            color: white;
+            border-color: #007bff;
+        }
+        
+        .concept-quiz-btn:hover:not(.active) {
+            background: #f8f9fa;
+        }
+        
+        .timer {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #dc3545;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <i class="fas fa-code me-2"></i>
+                <span class="brand-text">CodeVisuel</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">
+                            <i class="fas fa-home me-1"></i>Accueil
+                        </a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="conceptsDropdown" role="button" data-bs-toggle="dropdown">
+                            <i class="fas fa-cubes me-1"></i>Concepts
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="variables.html">Variables</a></li>
+                            <li><a class="dropdown-item" href="boucles.html">Boucles</a></li>
+                            <li><a class="dropdown-item" href="fonctions.html">Fonctions</a></li>
+                            <li><a class="dropdown-item" href="conditions.html">Conditions</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="quiz.html">
+                            <i class="fas fa-gamepad me-1"></i>Quiz
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header -->
+    <section class="page-header py-5 mt-5">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-8">
+                    <h1 class="display-5 fw-bold">
+                        <i class="fas fa-gamepad text-primary me-3"></i>
+                        Quiz Interactif
+                    </h1>
+                    <p class="lead">Testez vos connaissances avec ce quiz sur les concepts de programmation</p>
+                </div>
+                <div class="col-lg-4 text-lg-end">
+                    <div class="quiz-stats">
+                        <div class="row text-center">
+                            <div class="col-4">
+                                <div class="fs-4 fw-bold" id="correctCount">0</div>
+                                <small>Correctes</small>
+                            </div>
+                            <div class="col-4">
+                                <div class="fs-4 fw-bold" id="totalCount">0</div>
+                                <small>Questions</small>
+                            </div>
+                            <div class="col-4">
+                                <div class="timer" id="timer">∞</div>
+                                <small>Temps</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sélection du type de quiz -->
+    <section class="quiz-selection py-4 bg-light">
+        <div class="container">
+            <h4 class="text-center mb-4">Choisissez un thème :</h4>
+            <div class="concept-quiz-nav">
+                <div class="concept-quiz-btn active" data-concept="all">
+                    <i class="fas fa-globe me-2"></i>Tous les concepts
+                </div>
+                <div class="concept-quiz-btn" data-concept="variables">
+                    <i class="fas fa-box-open me-2"></i>Variables
+                </div>
+                <div class="concept-quiz-btn" data-concept="boucles">
+                    <i class="fas fa-retweet me-2"></i>Boucles
+                </div>
+                <div class="concept-quiz-btn" data-concept="fonctions">
+                    <i class="fas fa-industry me-2"></i>Fonctions
+                </div>
+                <div class="concept-quiz-btn" data-concept="conditions">
+                    <i class="fas fa-code-branch me-2"></i>Conditions
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Zone de quiz -->
+    <section class="quiz-area py-5">
+        <div class="container">
+            <div class="quiz-container">
+                <!-- Barre de progression -->
+                <div class="quiz-progress">
+                    <div class="progress-bar" id="quizProgress"></div>
+                </div>
+                
+                <!-- Conteneur des questions -->
+                <div id="questionsContainer">
+                    <!-- Les questions seront générées ici par JavaScript -->
+                </div>
+                
+                <!-- Contrôles de navigation -->
+                <div class="quiz-controls d-flex justify-content-between">
+                    <button class="btn btn-outline-primary" id="prevBtn" disabled>
+                        <i class="fas fa-arrow-left me-2"></i>Précédent
+                    </button>
+                    
+                    <button class="btn btn-primary" id="nextBtn">
+                        Question suivante<i class="fas fa-arrow-right ms-2"></i>
+                    </button>
+                </div>
+                
+                <!-- Résultat final (caché initialement) -->
+                <div class="result-card mt-5 d-none" id="resultCard">
+                    <div class="result-emoji" id="resultEmoji">🎉</div>
+                    <h2 id="resultTitle">Quiz Terminé !</h2>
+                    <div class="score-display mb-4">
+                        <span id="finalScore">0</span>/<span id="totalQuestions">0</span>
+                    </div>
+                    <p class="lead" id="resultMessage">Vous avez bien compris les concepts de base !</p>
+                    
+                    <div class="d-flex justify-content-center gap-3 mt-4">
+                        <button class="btn btn-primary" onclick="restartQuiz()">
+                            <i class="fas fa-redo me-2"></i>Recommencer
+                        </button>
+                        <a href="index.html" class="btn btn-outline-primary">
+                            <i class="fas fa-home me-2"></i>Retour à l'accueil
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-4">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6">
+                    <h5><i class="fas fa-code me-2"></i>CodeVisuel</h5>
+                    <p class="mb-0">Apprendre la programmation visuellement</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <p class="mb-0">Projet éducatif - HTML/CSS/Bootstrap</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Base de données des questions
+        const quizData = {
+            'all': [
+                {
+                    id: 1,
+                    concept: 'variables',
+                    question: "Quel mot-clé utiliser pour déclarer une variable qui ne pourra pas être réassignée ?",
+                    answers: [
+                        { text: "var", correct: false },
+                        { text: "let", correct: false },
+                        { text: "const", correct: true },
+                        { text: "static", correct: false }
+                    ],
+                    explanation: "const est utilisé pour les variables constantes qui ne changeront pas."
+                },
+                {
+                    id: 2,
+                    concept: 'variables',
+                    question: "Quelle est la valeur de 'x' après ce code : let x = 5; x = x + 2;",
+                    answers: [
+                        { text: "5", correct: false },
+                        { text: "7", correct: true },
+                        { text: "2", correct: false },
+                        { text: "undefined", correct: false }
+                    ],
+                    explanation: "x est d'abord 5, puis on ajoute 2, donc x devient 7."
+                },
+                {
+                    id: 3,
+                    concept: 'boucles',
+                    question: "Combien de fois cette boucle s'exécutera-t-elle ? for(let i = 0; i < 5; i++)",
+                    answers: [
+                        { text: "4 fois", correct: false },
+                        { text: "5 fois", correct: true },
+                        { text: "6 fois", correct: false },
+                        { text: "Infiniment", correct: false }
+                    ],
+                    explanation: "La boucle commence à 0 et continue tant que i < 5, donc pour i = 0,1,2,3,4."
+                },
+                {
+                    id: 4,
+                    concept: 'boucles',
+                    question: "Quelle boucle est la plus adaptée pour parcourir un tableau ?",
+                    answers: [
+                        { text: "for", correct: true },
+                        { text: "while", correct: false },
+                        { text: "do...while", correct: false },
+                        { text: "Toutes ces réponses", correct: false }
+                    ],
+                    explanation: "for est généralement préféré quand on connaît le nombre d'itérations (longueur du tableau)."
+                },
+                {
+                    id: 5,
+                    concept: 'fonctions',
+                    question: "Que fait le mot-clé 'return' dans une fonction ?",
+                    answers: [
+                        { text: "Arrête l'exécution de la fonction", correct: false },
+                        { text: "Retourne une valeur", correct: true },
+                        { text: "Affiche un message", correct: false },
+                        { text: "Crée une variable", correct: false }
+                    ],
+                    explanation: "return spécifie la valeur que la fonction va renvoyer."
+                },
+                {
+                    id: 6,
+                    concept: 'fonctions',
+                    question: "Quelle est la bonne syntaxe pour déclarer une fonction ?",
+                    answers: [
+                        { text: "function maFonction() {}", correct: true },
+                        { text: "fonction maFonction() {}", correct: false },
+                        { text: "def maFonction() {}", correct: false },
+                        { text: "func maFonction() {}", correct: false }
+                    ],
+                    explanation: "En JavaScript, on utilise le mot-clé 'function' pour déclarer une fonction."
+                },
+                {
+                    id: 7,
+                    concept: 'conditions',
+                    question: "Quel opérateur utiliser pour vérifier l'égalité stricte (valeur ET type) ?",
+                    answers: [
+                        { text: "=", correct: false },
+                        { text: "==", correct: false },
+                        { text: "===", correct: true },
+                        { text: "!=", correct: false }
+                    ],
+                    explanation: "=== vérifie que les valeurs et les types sont identiques."
+                },
+                {
+                    id: 8,
+                    concept: 'conditions',
+                    question: "Que fera ce code si age = 16 ? if(age >= 18) { console.log('Majeur'); } else { console.log('Mineur'); }",
+                    answers: [
+                        { text: "Affiche 'Majeur'", correct: false },
+                        { text: "Affiche 'Mineur'", correct: true },
+                        { text: "Ne fait rien", correct: false },
+                        { text: "Cause une erreur", correct: false }
+                    ],
+                    explanation: "16 n'est pas >= 18, donc on exécute le bloc else."
+                },
+                {
+                    id: 9,
+                    concept: 'variables',
+                    question: "Quel type de données utiliseriez-vous pour stocker une liste d'éléments ?",
+                    answers: [
+                        { text: "String", correct: false },
+                        { text: "Number", correct: false },
+                        { text: "Array", correct: true },
+                        { text: "Boolean", correct: false }
+                    ],
+                    explanation: "Un tableau (Array) est utilisé pour stocker des listes d'éléments."
+                },
+                {
+                    id: 10,
+                    concept: 'fonctions',
+                    question: "Que sont les paramètres d'une fonction ?",
+                    answers: [
+                        { text: "Les valeurs qu'elle retourne", correct: false },
+                        { text: "Les variables qu'elle déclare", correct: false },
+                        { text: "Les données qu'elle reçoit", correct: true },
+                        { text: "Les erreurs qu'elle produit", correct: false }
+                    ],
+                    explanation: "Les paramètres sont les données qu'on passe à une fonction."
+                }
+            ]
+        };
+
+        // État du quiz
+        let currentQuestion = 0;
+        let score = 0;
+        let selectedAnswers = {};
+        let currentConcept = 'all';
+        let startTime = new Date();
+        let timerInterval;
+
+        // Initialiser le quiz
+        function initQuiz() {
+            renderQuestions();
+            updateProgress();
+            updateStats();
+            startTimer();
+            
+            // Gérer les boutons de navigation
+            document.getElementById('prevBtn').addEventListener('click', prevQuestion);
+            document.getElementById('nextBtn').addEventListener('click', nextQuestion);
+            
+            // Gérer les boutons de sélection de concept
+            document.querySelectorAll('.concept-quiz-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    document.querySelectorAll('.concept-quiz-btn').forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+                    currentConcept = this.getAttribute('data-concept');
+                    currentQuestion = 0;
+                    selectedAnswers = {};
+                    initQuiz();
+                });
+            });
+        }
+
+        // Afficher les questions
+        function renderQuestions() {
+            const container = document.getElementById('questionsContainer');
+            const questions = quizData[currentConcept] || quizData['all'];
+            
+            container.innerHTML = '';
+            
+            questions.forEach((q, index) => {
+                const questionDiv = document.createElement('div');
+                questionDiv.className = `question-card ${index === currentQuestion ? '' : 'd-none'}`;
+                questionDiv.id = `question-${index}`;
+                
+                const isAnswered = selectedAnswers[index] !== undefined;
+                const selectedAnswer = selectedAnswers[index];
+                
+                questionDiv.innerHTML = `
+                    <div class="question-header">
+                        <div class="question-number">${index + 1}</div>
+                        <div class="badge bg-secondary">${q.concept.toUpperCase()}</div>
+                    </div>
+                    <div class="question-text">${q.question}</div>
+                    <div class="answers">
+                        ${q.answers.map((answer, i) => `
+                            <div class="answer-option ${selectedAnswer === i ? 'selected' : ''} 
+                                ${isAnswered && selectedAnswer === i ? (answer.correct ? 'correct' : 'incorrect') : ''}
+                                ${isAnswered && answer.correct && selectedAnswer !== i ? 'correct' : ''}"
+                                onclick="selectAnswer(${index}, ${i})">
+                                <div class="answer-letter">${String.fromCharCode(65 + i)}</div>
+                                <div class="answer-text">${answer.text}</div>
+                                ${isAnswered ? `
+                                    <div class="answer-status ms-2">
+                                        ${answer.correct ? '<i class="fas fa-check text-success"></i>' : 
+                                          selectedAnswer === i ? '<i class="fas fa-times text-danger"></i>' : ''}
+                                    </div>
+                                ` : ''}
+                            </div>
+                        `).join('')}
+                    </div>
+                    ${isAnswered ? `
+                        <div class="alert alert-info mt-3">
+                            <i class="fas fa-info-circle me-2"></i>
+                            ${q.explanation}
+                        </div>
+                    ` : ''}
+                `;
+                
+                container.appendChild(questionDiv);
+            });
+            
+            updateNavigationButtons();
+        }
+
+        // Sélectionner une réponse
+        function selectAnswer(questionIndex, answerIndex) {
+            selectedAnswers[questionIndex] = answerIndex;
+            
+            // Mettre à jour l'affichage
+            const question = quizData[currentConcept][questionIndex];
+            const isCorrect = question.answers[answerIndex].correct;
+            
+            if (isCorrect && !question.answered) {
+                score++;
+                question.answered = true;
+            }
+            
+            renderQuestions();
+            updateStats();
+            updateProgress();
+        }
+
+        // Question précédente
+        function prevQuestion() {
+            if (currentQuestion > 0) {
+                currentQuestion--;
+                renderQuestions();
+            }
+        }
+
+        // Question suivante
+        function nextQuestion() {
+            const questions = quizData[currentConcept] || quizData['all'];
+            
+            if (currentQuestion < questions.length - 1) {
+                currentQuestion++;
+                renderQuestions();
+            } else {
+                finishQuiz();
+            }
+        }
+
+        // Mettre à jour les boutons de navigation
+        function updateNavigationButtons() {
+            const questions = quizData[currentConcept] || quizData['all'];
+            const prevBtn = document.getElementById('prevBtn');
+            const nextBtn = document.getElementById('nextBtn');
+            
+            prevBtn.disabled = currentQuestion === 0;
+            
+            if (currentQuestion === questions.length - 1) {
+                nextBtn.innerHTML = 'Terminer le quiz<i class="fas fa-flag-checkered ms-2"></i>';
+            } else {
+                nextBtn.innerHTML = 'Question suivante<i class="fas fa-arrow-right ms-2"></i>';
+            }
+        }
+
+        // Mettre à jour la progression
+        function updateProgress() {
+            const questions = quizData[currentConcept] || quizData['all'];
+            const progress = ((currentQuestion + 1) / questions.length) * 100;
+            document.getElementById('quizProgress').style.width = `${progress}%`;
+        }
+
+        // Mettre à jour les statistiques
+        function updateStats() {
+            const questions = quizData[currentConcept] || quizData['all'];
+            const answered = Object.keys(selectedAnswers).length;
+            
+            // Compter les réponses correctes
+            let correct = 0;
+            Object.keys(selectedAnswers).forEach(index => {
+                const question = questions[index];
+                if (question.answers[selectedAnswers[index]].correct) {
+                    correct++;
+                }
+            });
+            
+            document.getElementById('correctCount').textContent = correct;
+            document.getElementById('totalCount').textContent = answered;
+        }
+
+        // Timer
+        function startTimer() {
+            clearInterval(timerInterval);
+            startTime = new Date();
+            
+            timerInterval = setInterval(() => {
+                const now = new Date();
+                const diff = Math.floor((now - startTime) / 1000);
+                const minutes = Math.floor(diff / 60);
+                const seconds = diff % 60;
+                document.getElementById('timer').textContent = 
+                    `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+            }, 1000);
+        }
+
+        // Terminer le quiz
+        function finishQuiz() {
+            clearInterval(timerInterval);
+            
+            const questions = quizData[currentConcept] || quizData['all'];
+            const totalQuestions = questions.length;
+            const percentage = Math.round((score / totalQuestions) * 100);
+            
+            // Déterminer le message et l'emoji
+            let emoji, title, message;
+            
+            if (percentage >= 90) {
+                emoji = "🎉";
+                title = "Excellent !";
+                message = "Vous maîtrisez parfaitement les concepts !";
+            } else if (percentage >= 70) {
+                emoji = "👍";
+                title = "Très bien !";
+                message = "Vous avez une bonne compréhension des concepts.";
+            } else if (percentage >= 50) {
+                emoji = "😊";
+                title = "Pas mal !";
+                message = "Vous avez compris l'essentiel, continuez à pratiquer !";
+            } else {
+                emoji = "📚";
+                title = "À reviser";
+                message = "Revenez sur les concepts pour mieux les comprendre.";
+            }
+            
+            // Afficher les résultats
+            document.getElementById('questionsContainer').classList.add('d-none');
+            document.getElementById('quizProgress').parentElement.classList.add('d-none');
+            document.querySelector('.quiz-controls').classList.add('d-none');
+            
+            const resultCard = document.getElementById('resultCard');
+            resultCard.classList.remove('d-none');
+            
+            document.getElementById('resultEmoji').textContent = emoji;
+            document.getElementById('resultTitle').textContent = title;
+            document.getElementById('finalScore').textContent = score;
+            document.getElementById('totalQuestions').textContent = totalQuestions;
+            document.getElementById('resultMessage').textContent = message;
+            
+            // Ajouter le temps final
+            const now = new Date();
+            const diff = Math.floor((now - startTime) / 1000);
+            const minutes = Math.floor(diff / 60);
+            const seconds = diff % 60;
+            
+            document.getElementById('resultMessage').innerHTML += 
+                `<br><small class="text-muted">Temps: ${minutes}min ${seconds}sec</small>`;
+        }
+
+        // Recommencer le quiz
+        function restartQuiz() {
+            currentQuestion = 0;
+            score = 0;
+            selectedAnswers = {};
+            
+            // Réinitialiser l'affichage
+            document.getElementById('questionsContainer').classList.remove('d-none');
+            document.getElementById('quizProgress').parentElement.classList.remove('d-none');
+            document.querySelector('.quiz-controls').classList.remove('d-none');
+            document.getElementById('resultCard').classList.add('d-none');
+            
+            initQuiz();
+        }
+
+        // Initialiser quand la page est chargée
+        document.addEventListener('DOMContentLoaded', initQuiz);
+    </script>
+</body>
+</html>

@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Conditions - Code Visuel</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .crossroad-visual {
+            background: #f8f9fa;
+            border-radius: 15px;
+            padding: 40px;
+            text-align: center;
+            margin: 30px 0;
+            position: relative;
+            min-height: 300px;
+        }
+        
+        .decision-point {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: #6c757d;
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            z-index: 2;
+        }
+        
+        .path {
+            position: absolute;
+            width: 2px;
+            background: #28a745;
+            transform-origin: center;
+        }
+        
+        .path-true {
+            height: 100px;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) rotate(45deg);
+        }
+        
+        .path-false {
+            height: 100px;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) rotate(-45deg);
+        }
+        
+        .path-end {
+            position: absolute;
+            width: 100px;
+            padding: 15px;
+            background: white;
+            border-radius: 10px;
+            text-align: center;
+            border: 2px solid #dee2e6;
+        }
+        
+        .path-true-end {
+            top: 20%;
+            right: 20%;
+            border-color: #28a745;
+        }
+        
+        .path-false-end {
+            bottom: 20%;
+            right: 20%;
+            border-color: #dc3545;
+        }
+        
+        .condition-controls {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .weather-emoji {
+            font-size: 3rem;
+            text-align: center;
+            margin: 20px 0;
+        }
+        
+        .condition-flow {
+            background: #e9ecef;
+            border-radius: 10px;
+            padding: 20px;
+            margin-top: 20px;
+        }
+        
+        .flow-step {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 10px 0;
+            border-left: 4px solid #007bff;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <i class="fas fa-code me-2"></i>
+                <span class="brand-text">CodeVisuel</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">
+                            <i class="fas fa-home me-1"></i>Accueil
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="variables.html">
+                            <i class="fas fa-box-open me-1"></i>Variables
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="boucles.html">
+                            <i class="fas fa-retweet me-1"></i>Boucles
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="fonctions.html">
+                            <i class="fas fa-industry me-1"></i>Fonctions
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="conditions.html">
+                            <i class="fas fa-code-branch me-1"></i>Conditions
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="quiz.html">
+                            <i class="fas fa-gamepad me-1"></i>Quiz
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header -->
+    <section class="page-header py-5 mt-5">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6">
+                    <h1 class="display-5 fw-bold">
+                        <i class="fas fa-code-branch text-primary me-3"></i>
+                        Conditions
+                    </h1>
+                    <p class="lead">Comprendre les conditions comme des carrefours décisionnels</p>
+                    <div class="badge bg-primary fs-6 mb-3">Décision</div>
+                </div>
+                <div class="col-lg-6 text-lg-end">
+                    <div class="breadcrumb">
+                        <a href="index.html">Accueil</a> > 
+                        <span class="text-muted">Conditions</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Analogie Visuelle -->
+    <section class="analogy-section py-5 bg-light">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-8 mx-auto text-center">
+                    <h2 class="mb-4">Analogie Visuelle</h2>
+                    <p class="mb-5">Une condition est comme un <strong>carrefour</strong> où vous choisissez un chemin selon une situation.</p>
+                    
+                    <div class="crossroad-visual">
+                        <div class="decision-point">
+                            ?
+                        </div>
+                        
+                        <div class="path path-true"></div>
+                        <div class="path path-false"></div>
+                        
+                        <div class="path-end path-true-end">
+                            <h5 class="text-success">SI</h5>
+                            <p>Il pleut</p>
+                            <div class="action">Prendre parapluie</div>
+                        </div>
+                        
+                        <div class="path-end path-false-end">
+                            <h5 class="text-danger">SINON</h5>
+                            <p>Il ne pleut pas</p>
+                            <div class="action">Prendre lunettes</div>
+                        </div>
+                        
+                        <div class="path-start" style="position: absolute; left: 20%; top: 50%; transform: translateY(-50%);">
+                            <h5>Départ</h5>
+                            <p>Je sors de chez moi</p>
+                        </div>
+                    </div>
+                    
+                    <div class="code-block mt-4">
+<pre><code>// Structure conditionnelle
+if (ilPleut === true) {
+    prendreParapluie();    // Chemin SI
+} else {
+    prendreLunettes();     // Chemin SINON
+}</code></pre>
+                    </div>
+                    
+                    <div class="alert alert-info mt-4">
+                        <i class="fas fa-lightbulb me-2"></i>
+                        <strong>Astuce :</strong> Les conditions permettent à votre code de prendre des décisions
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Types de Conditions -->
+    <section class="types-section py-5">
+        <div class="container">
+            <h2 class="text-center mb-5">Types de Conditions</h2>
+            
+            <div class="row">
+                <div class="col-md-4">
+                    <div class="condition-type-card">
+                        <div class="condition-icon bg-primary">
+                            <i class="fas fa-question"></i>
+                        </div>
+                        <h4>If/Else</h4>
+                        <p>Un choix simple entre deux options</p>
+                        <div class="code-example-small">
+<pre><code>if (age >= 18) {
+    // Adulte
+} else {
+    // Mineur
+}</code></pre>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-4">
+                    <div class="condition-type-card">
+                        <div class="condition-icon bg-success">
+                            <i class="fas fa-sitemap"></i>
+                        </div>
+                        <h4>Else If</h4>
+                        <p>Plusieurs options possibles</p>
+                        <div class="code-example-small">
+<pre><code>if (note >= 16) {
+    // Très bien
+} else if (note >= 14) {
+    // Bien
+} else {
+    // Passable
+}</code></pre>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-4">
+                    <div class="condition-type-card">
+                        <div class="condition-icon bg-warning">
+                            <i class="fas fa-th-large"></i>
+                        </div>
+                        <h4>Switch</h4>
+                        <p>Pour de nombreux cas précis</p>
+                        <div class="code-example-small">
+<pre><code>switch(jour) {
+    case "lundi":
+        // Lundi
+        break;
+    case "mardi":
+        // Mardi
+        break;
+}</code></pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Simulation Interactive -->
+    <section class="interactive-section py-5 bg-light">
+        <div class="container">
+            <h2 class="text-center mb-5">Simulateur de Décision</h2>
+            
+            <div class="row">
+                <div class="col-lg-6">
+                    <div class="condition-controls">
+                        <h4 class="mb-4">Simulation Météo</h4>
+                        
+                        <div class="mb-4">
+                            <label class="form-label">Conditions météo :</label>
+                            <div class="btn-group w-100" role="group">
+                                <input type="radio" class="btn-check" name="weather" id="sunny" autocomplete="off" checked>
+                                <label class="btn btn-outline-warning" for="sunny">
+                                    <i class="fas fa-sun me-2"></i>Soleil
+                                </label>
+                                
+                                <input type="radio" class="btn-check" name="weather" id="rainy" autocomplete="off">
+                                <label class="btn btn-outline-primary" for="rainy">
+                                    <i class="fas fa-cloud-rain me-2"></i>Pluie
+                                </label>
+                                
+                                <input type="radio" class="btn-check" name="weather" id="cold" autocomplete="off">
+                                <label class="btn btn-outline-info" for="cold">
+                                    <i class="fas fa-snowflake me-2"></i>Froid
+                                </label>
+                                
+                                <input type="radio" class="btn-check" name="weather" id="windy" autocomplete="off">
+                                <label class="btn btn-outline-success" for="windy">
+                                    <i class="fas fa-wind me-2"></i>Vent
+                                </label>
+                            </div>
+                        </div>
+                        
+                        <div class="mb-4">
+                            <label class="form-label">Heure de la journée :</label>
+                            <input type="range" class="form-range" min="6" max="22" value="12" id="hourSlider">
+                            <div class="d-flex justify-content-between">
+                                <small>6h (Matin)</small>
+                                <small id="hourValue">12h</small>
+                                <small>22h (Soir)</small>
+                            </div>
+                        </div>
+                        
+                        <button class="btn btn-primary w-100" onclick="makeDecision()">
+                            <i class="fas fa-cogs me-2"></i>Prendre une décision
+                        </button>
+                    </div>
+                    
+                    <div class="result-display mt-4 p-4 bg-white rounded shadow-sm" id="decisionResult">
+                        <h5 class="text-center">La décision s'affichera ici...</h5>
+                    </div>
+                </div>
+                
+                <div class="col-lg-6">
+                    <div class="condition-flow">
+                        <h4 class="mb-4">Processus de décision :</h4>
+                        
+                        <div class="weather-emoji" id="weatherEmoji">
+                            ☀️
+                        </div>
+                        
+                        <div class="flow-step">
+                            <strong>Étape 1 : Évaluer la météo</strong>
+                            <div class="mt-2" id="step1">Attente de données...</div>
+                        </div>
+                        
+                        <div class="flow-step">
+                            <strong>Étape 2 : Évaluer l'heure</strong>
+                            <div class="mt-2" id="step2">Attente de données...</div>
+                        </div>
+                        
+                        <div class="flow-step">
+                            <strong>Étape 3 : Prendre la décision</strong>
+                            <div class="mt-2" id="step3">Attente de données...</div>
+                        </div>
+                        
+                        <div class="code-block mt-4">
+<pre><code id="conditionCode">if (meteo === "soleil") {
+    if (heure < 18) {
+        mettreCasquette();
+    } else {
+        prendrePull();
+    }
+} else if (meteo === "pluie") {
+    prendreParapluie();
+} else if (meteo === "froid") {
+    mettreManteau();
+} else {
+    // Autres cas
+}</code></pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Exemples Réels -->
+    <section class="examples-section py-5">
+        <div class="container">
+            <h2 class="text-center mb-5">Exemples dans la vie réelle</h2>
+            
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="real-example-card">
+                        <div class="example-header bg-success text-white">
+                            <i class="fas fa-shopping-cart"></i>
+                            <span>E-commerce</span>
+                        </div>
+                        <div class="example-body">
+<pre><code>if (panier.total > 50) {
+    livraisonGratuite();
+} else {
+    fraisDeLivraison();
+}</code></pre>
+                            <p class="mt-2">Livraison gratuite seulement au-dessus de 50€</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-6">
+                    <div class="real-example-card">
+                        <div class="example-header bg-primary text-white">
+                            <i class="fas fa-gamepad"></i>
+                            <span>Jeu Vidéo</span>
+                        </div>
+                        <div class="example-body">
+<pre><code>if (vies > 0) {
+    continuerJeu();
+} else {
+    afficherGameOver();
+}</code></pre>
+                            <p class="mt-2">Le jeu continue tant qu'il reste des vies</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Navigation -->
+    <section class="concept-navigation py-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-6 text-start">
+                    <a href="fonctions.html" class="btn btn-outline-primary">
+                        <i class="fas fa-arrow-left me-2"></i>
+                        Fonctions
+                    </a>
+                </div>
+                <div class="col-6 text-end">
+                    <a href="quiz.html" class="btn btn-primary">
+                        <i class="fas fa-gamepad me-2"></i>
+                        Passer au Quiz
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-4">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6">
+                    <h5><i class="fas fa-code me-2"></i>CodeVisuel</h5>
+                    <p class="mb-0">Apprendre la programmation visuellement</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <p class="mb-0">Projet éducatif - HTML/CSS/Bootstrap</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Gestion du slider d'heure
+        const hourSlider = document.getElementById('hourSlider');
+        const hourValue = document.getElementById('hourValue');
+        
+        hourSlider.addEventListener('input', function() {
+            hourValue.textContent = this.value + 'h';
+        });
+        
+        // Mettre à jour l'emoji météo
+        function updateWeatherEmoji() {
+            const emojiDiv = document.getElementById('weatherEmoji');
+            const selectedWeather = document.querySelector('input[name="weather"]:checked').id;
+            
+            const emojis = {
+                'sunny': '☀️',
+                'rainy': '🌧️',
+                'cold': '❄️',
+                'windy': '💨'
+            };
+            
+            emojiDiv.textContent = emojis[selectedWeather];
+        }
+        
+        // Prendre une décision
+        function makeDecision() {
+            const weather = document.querySelector('input[name="weather"]:checked').id;
+            const hour = parseInt(hourSlider.value);
+            
+            // Étape 1
+            const weatherTexts = {
+                'sunny': 'Il fait beau et ensoleillé',
+                'rainy': 'Il pleut',
+                'cold': 'Il fait froid',
+                'windy': 'Il y a du vent'
+            };
+            document.getElementById('step1').textContent = weatherTexts[weather];
+            
+            // Étape 2
+            let timeOfDay;
+            if (hour < 12) {
+                timeOfDay = 'matin';
+            } else if (hour < 18) {
+                timeOfDay = 'après-midi';
+            } else {
+                timeOfDay = 'soir';
+            }
+            document.getElementById('step2').textContent = `Il est ${hour}h (${timeOfDay})`;
+            
+            // Étape 3 - Décision
+            let decision;
+            let recommendation;
+            
+            if (weather === 'sunny') {
+                if (hour < 18) {
+                    decision = "🌞 Sortie ensoleillée !";
+                    recommendation = "Prenez une casquette, de la crème solaire et des lunettes de soleil.";
+                } else {
+                    decision = "🌇 Soirée agréable";
+                    recommendation = "Un pull léger pourrait être utile pour la fraîcheur du soir.";
+                }
+            } else if (weather === 'rainy') {
+                decision = "🌧️ Temps pluvieux";
+                recommendation = "Prenez un parapluie, un imperméable et des bottes.";
+            } else if (weather === 'cold') {
+                decision = "❄️ Il fait froid";
+                recommendation = "Mettez un manteau, une écharpe et des gants.";
+            } else if (weather === 'windy') {
+                decision = "💨 Temps venteux";
+                recommendation = "Prenez une veste coupe-vent et attention aux cheveux !";
+            }
+            
+            document.getElementById('step3').textContent = decision;
+            
+            // Afficher le résultat
+            const resultDiv = document.getElementById('decisionResult');
+            resultDiv.innerHTML = `
+                <h4 class="text-center mb-3">${decision}</h4>
+                <div class="alert alert-info">
+                    <i class="fas fa-info-circle me-2"></i>
+                    ${recommendation}
+                </div>
+                <div class="text-center mt-3">
+                    <small class="text-muted">Basé sur: ${weatherTexts[weather].toLowerCase()} à ${hour}h</small>
+                </div>
+            `;
+            
+            // Mettre à jour le code
+            updateConditionCode(weather, hour);
+            
+            // Mettre à jour l'emoji
+            updateWeatherEmoji();
+        }
+        
+        // Mettre à jour le code conditionnel affiché
+        function updateConditionCode(weather, hour) {
+            const weatherNames = {
+                'sunny': 'soleil',
+                'rainy': 'pluie',
+                'cold': 'froid',
+                'windy': 'vent'
+            };
+            
+            const code = `// Code de décision météo
+let meteo = "${weatherNames[weather]}";
+let heure = ${hour};
+
+if (meteo === "soleil") {
+    if (heure < 18) {
+        mettreCasquette();
+        prendreLunettesSoleil();
+    } else {
+        prendrePullLeger();
+    }
+} else if (meteo === "pluie") {
+    prendreParapluie();
+    mettreImperméable();
+} else if (meteo === "froid") {
+    mettreManteau();
+    prendreEcharpe();
+} else if (meteo === "vent") {
+    mettreVesteCoupeVent();
+}`;
+            
+            document.getElementById('conditionCode').textContent = code;
+        }
+        
+        // Mettre à jour l'emoji quand la météo change
+        document.querySelectorAll('input[name="weather"]').forEach(radio => {
+            radio.addEventListener('change', updateWeatherEmoji);
+        });
+        
+        // Initialiser
+        updateWeatherEmoji();
+        updateConditionCode('sunny', 12);
+    </script>
+</body>
+</html>

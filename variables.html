@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Variables | CodePro</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="dark-theme">
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <div class="logo">
+                    <i class="fas fa-code me-2"></i>
+                    <span class="logo-text">Code<span class="logo-highlight">Pro</span></span>
+                </div>
+            </a>
+            
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <i class="fas fa-bars"></i>
+            </button>
+            
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Accueil</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="variables.html">Variables</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="boucles.html">Boucles</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="fonctions.html">Fonctions</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="conditions.html">Conditions</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="quiz.html">Quiz</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="index.html">Accueil</a></li>
+                    <li class="breadcrumb-item active">Variables</li>
+                </ol>
+            </nav>
+            
+            <div class="header-content">
+                <div class="concept-badge">
+                    <i class="fas fa-cube"></i>
+                    <span>Concept Fondamental</span>
+                </div>
+                <h1 class="display-5 fw-bold">Variables</h1>
+                <p class="lead">Conteneurs intelligents pour vos données</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Analogy Section -->
+    <section class="analogy-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Analogie Visuelle</h2>
+                <p class="section-subtitle">Comprendre les variables comme des boîtes étiquetées</p>
+            </div>
+            
+            <div class="analogy-container">
+                <div class="analogy-world">
+                    <div class="analogy-label">
+                        <i class="fas fa-box-open"></i>
+                        <span>Monde Réel</span>
+                    </div>
+                    <div class="storage-system">
+                        <div class="storage-item" data-label="nom">
+                            <div class="item-content">"Alice"</div>
+                            <div class="item-label">Prénom</div>
+                        </div>
+                        <div class="storage-item" data-label="âge">
+                            <div class="item-content">25</div>
+                            <div class="item-label">Âge</div>
+                        </div>
+                        <div class="storage-item" data-label="actif">
+                            <div class="item-content">true</div>
+                            <div class="item-label">Actif</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="analogy-connection">
+                    <div class="connection-line"></div>
+                    <div class="connection-icon">
+                        <i class="fas fa-arrow-right"></i>
+                    </div>
+                </div>
+                
+                <div class="analogy-code">
+                    <div class="analogy-label">
+                        <i class="fas fa-code"></i>
+                        <span>Code Équivalent</span>
+                    </div>
+                    <div class="code-display">
+                        <div class="code-header">
+                            <div class="code-dots">
+                                <span></span>
+                                <span></span>
+                                <span></span>
+                            </div>
+                            <span>variables.js</span>
+                        </div>
+                        <div class="code-content">
+                            <div class="code-line">
+                                <span class="code-comment">// Déclaration de variables</span>
+                            </div>
+                            <div class="code-line">
+                                <span class="code-keyword">const</span> 
+                                <span class="code-variable">prénom</span> 
+                                <span class="code-operator">=</span> 
+                                <span class="code-string">"Alice"</span>
+                                <span class="code-comment"> // Chaîne de caractères</span>
+                            </div>
+                            <div class="code-line">
+                                <span class="code-keyword">let</span> 
+                                <span class="code-variable">âge</span> 
+                                <span class="code-operator">=</span> 
+                                <span class="code-number">25</span>
+                                <span class="code-comment"> // Nombre entier</span>
+                            </div>
+                            <div class="code-line">
+                                <span class="code-keyword">let</span> 
+                                <span class="code-variable">estActif</span> 
+                                <span class="code-operator">=</span> 
+                                <span class="code-boolean">true</span>
+                                <span class="code-comment"> // Booléen</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Demo -->
+    <section class="demo-section">
+        <div class="container">
+            <div class="demo-header">
+                <h2 class="section-title">Démonstration Interactive</h2>
+                <p class="section-subtitle">Manipulez des variables en temps réel</p>
+            </div>
+            
+            <div class="demo-container">
+                <div class="demo-controls">
+                    <div class="control-group">
+                        <label class="control-label">Variable : compteur</label>
+                        <div class="control-display">
+                            <div class="var-visual">
+                                <div class="var-label">compteur</div>
+                                <div class="var-value" id="counterValue">0</div>
+                            </div>
+                        </div>
+                        <div class="control-buttons">
+                            <button class="btn btn-control" onclick="modifyCounter(-1)">
+                                <i class="fas fa-minus"></i> Décrémenter
+                            </button>
+                            <button class="btn btn-control" onclick="modifyCounter(1)">
+                                <i class="fas fa-plus"></i> Incrémenter
+                            </button>
+                            <button class="btn btn-control btn-reset" onclick="resetCounter()">
+                                <i class="fas fa-redo"></i> Réinitialiser
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="control-group">
+                        <label class="control-label">Modifier une variable</label>
+                        <div class="input-group">
+                            <input type="text" class="form-control" id="varName" placeholder="Nom de variable" value="message">
+                            <span class="input-group-text">=</span>
+                            <input type="text" class="form-control" id="varValue" placeholder="Valeur" value="Bonjour !">
+                        </div>
+                        <button class="btn btn-primary w-100 mt-3" onclick="createVariable()">
+                            <i class="fas fa-save me-2"></i>Créer la variable
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="demo-output">
+                    <div class="output-header">
+                        <i class="fas fa-terminal"></i>
+                        <span>Sortie Console</span>
+                    </div>
+                    <div class="output-content" id="outputConsole">
+                        <div class="output-line">Variables disponibles :</div>
+                        <div class="output-line">let compteur = <span class="output-value">0</span></div>
+                        <div class="output-line">const message = <span class="output-string">"Bonjour !"</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Types Section -->
+    <section class="types-section">
+        <div class="container">
+            <h2 class="section-title text-center">Types de Variables</h2>
+            <p class="section-subtitle text-center mb-5">Comprendre les différents types de données</p>
+            
+            <div class="types-grid">
+                <div class="type-card">
+                    <div class="type-icon">
+                        <i class="fas fa-font"></i>
+                    </div>
+                    <h4>String</h4>
+                    <p>Texte entre guillemets</p>
+                    <div class="type-example">
+                        <code>let nom = "Alice";</code>
+                    </div>
+                </div>
+                
+                <div class="type-card">
+                    <div class="type-icon">
+                        <i class="fas fa-hashtag"></i>
+                    </div>
+                    <h4>Number</h4>
+                    <p>Nombres entiers ou décimaux</p>
+                    <div class="type-example">
+                        <code>let age = 25;</code>
+                    </div>
+                </div>
+                
+                <div class="type-card">
+                    <div class="type-icon">
+                        <i class="fas fa-toggle-on"></i>
+                    </div>
+                    <h4>Boolean</h4>
+                    <p>Vrai ou faux</p>
+                    <div class="type-example">
+                        <code>let actif = true;</code>
+                    </div>
+                </div>
+                
+                <div class="type-card">
+                    <div class="type-icon">
+                        <i class="fas fa-brackets-curly"></i>
+                    </div>
+                    <h4>Array</h4>
+                    <p>Liste d'éléments</p>
+                    <div class="type-example">
+                        <code>let fruits = ["🍎", "🍌"];</code>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quick Quiz -->
+    <section class="quiz-preview">
+        <div class="container">
+            <div class="quiz-card">
+                <div class="quiz-header">
+                    <h3>Testez vos connaissances</h3>
+                    <p>Question rapide sur les variables</p>
+                </div>
+                <div class="quiz-body">
+                    <h5>Quel mot-clé utiliser pour une variable constante ?</h5>
+                    <div class="quiz-options">
+                        <div class="quiz-option" data-correct="false">
+                            <span class="option-letter">A</span>
+                            <span class="option-text">var</span>
+                        </div>
+                        <div class="quiz-option correct-answer" data-correct="true">
+                            <span class="option-letter">B</span>
+                            <span class="option-text">const</span>
+                        </div>
+                        <div class="quiz-option" data-correct="false">
+                            <span class="option-letter">C</span>
+                            <span class="option-text">let</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="quiz-footer">
+                    <a href="quiz.html" class="btn btn-primary">
+                        <i class="fas fa-gamepad me-2"></i>Quiz Complet
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Navigation -->
+    <section class="page-navigation">
+        <div class="container">
+            <div class="nav-buttons">
+                <a href="index.html" class="btn btn-outline">
+                    <i class="fas fa-arrow-left me-2"></i>
+                    Accueil
+                </a>
+                <a href="boucles.html" class="btn btn-primary">
+                    Suivant : Boucles
+                    <i class="fas fa-arrow-right ms-2"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <div class="logo">
+                        <i class="fas fa-code me-2"></i>
+                        <span class="logo-text">Code<span class="logo-highlight">Pro</span></span>
+                    </div>
+                    <p class="footer-text">Programmation visuelle & éducative</p>
+                </div>
+                <div class="footer-links">
+                    <a href="index.html">Accueil</a>
+                    <a href="quiz.html">Quiz</a>
+                    <a href="variables.html">Variables</a>
+                    <a href="boucles.html">Boucles</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 CodePro. Projet éducatif - HTML/CSS/Bootstrap</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Gestion du compteur
+        let counter = 0;
+        const variables = {
+            'message': 'Bonjour !'
+        };
+        
+        function modifyCounter(amount) {
+            counter += amount;
+            updateCounterDisplay();
+            updateOutput();
+        }
+        
+        function resetCounter() {
+            counter = 0;
+            updateCounterDisplay();
+            updateOutput();
+        }
+        
+        function updateCounterDisplay() {
+            document.getElementById('counterValue').textContent = counter;
+        }
+        
+        function createVariable() {
+            const name = document.getElementById('varName').value.trim();
+            const value = document.getElementById('varValue').value.trim();
+            
+            if (name && value) {
+                variables[name] = value;
+                updateOutput();
+            }
+        }
+        
+        function updateOutput() {
+            const output = document.getElementById('outputConsole');
+            let html = '<div class="output-line">Variables disponibles :</div>';
+            html += `<div class="output-line">let compteur = <span class="output-value">${counter}</span></div>`;
+            
+            for (const [key, value] of Object.entries(variables)) {
+                html += `<div class="output-line">let ${key} = <span class="output-string">"${value}"</span></div>`;
+            }
+            
+            output.innerHTML = html;
+        }
+        
+        // Quiz interactif
+        document.querySelectorAll('.quiz-option').forEach(option => {
+            option.addEventListener('click', function() {
+                const isCorrect = this.getAttribute('data-correct') === 'true';
+                
+                // Retirer toutes les sélections
+                document.querySelectorAll('.quiz-option').forEach(opt => {
+                    opt.classList.remove('selected', 'incorrect');
+                });
+                
+                // Appliquer la sélection
+                this.classList.add('selected');
+                
+                // Marquer comme incorrect si nécessaire
+                if (!isCorrect) {
+                    this.classList.add('incorrect');
+                }
+            });
+        });
+        
+        // Initialiser
+        updateOutput();
+    </script>
+</body>
+</html>
