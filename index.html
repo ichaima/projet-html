@@ -1,71 +1,76 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CodePro | Apprenez visuellement</title>
-    <link rel="icon" href="icon.png" type="image/png">
+    <!-- Le doctype définit la version HTML, ici HTML5 -->
+    <meta charset="UTF-8"> <!-- Encodage des caractères pour supporté le français -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- Responsive pour mobiles -->
+    <title>CodePro | Apprenez visuellement</title> <!-- Titre de l'onglet -->
+    <link rel="icon" href="icon.png" type="image/png"> <!-- Icone du site dans l'onglet -->
 
-    <!-- Bootstrap 5 -->
+    <!-- On utilise Bootstrap pour le style rapide et responsive -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    <!-- Font Awesome -->
+    <!-- Font Awesome pour les icones stylées -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <!-- Google Fonts -->
+    <!-- Google Fonts pour des polices modernes -->
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-    <!-- Style personnalisé -->
+    <!-- Mon fichier CSS perso pour customiser -->
     <link rel="stylesheet" href="styles.css">
 </head>
-<body class="dark-theme">
-    <!-- Navigation Minimaliste -->
+<body class="dark-theme"> <!-- Classe pour le theme sombre -->
+    <!-- Barre de navigation fixée en haut -->
     <nav class="navbar navbar-expand-lg fixed-top">
         <div class="container">
             <a class="navbar-brand" href="index.html">
                 <div class="logo">
-                    <i class="fas fa-code me-2"></i>
-                    <span class="logo-text">Code<span class="logo-highlight">Pro</span></span>
+                    <i class="fas fa-code me-2"></i> <!-- Icone de code -->
+                    <span class="logo-text">Code<span class="logo-highlight">Pro</span></span> <!-- Logo avec effet -->
                 </div>
             </a>
             
+            <!-- Bouton menu burger pour mobile -->
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
                 <i class="fas fa-bars"></i>
             </button>
             
+            <!-- Liens de navigation -->
             <div class="collapse navbar-collapse" id="navbarNav">
                 <ul class="navbar-nav ms-auto">
                     <li class="nav-item">
                         <a class="nav-link active" href="index.html">Accueil</a>
                     </li>
-                    <li class="nav-item dropdown">
+                    <li class="nav-item dropdown"> <!-- Menu déroulant pour les concepts -->
                         <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
                             Concepts
                         </a>
                         <ul class="dropdown-menu">
                             <li><a class="dropdown-item" href="variables.html"><i class="fas fa-cube me-2"></i>Variables</a></li>
+                            <!-- Chaque concept a une page dédié -->
                             <li><a class="dropdown-item" href="boucles.html"><i class="fas fa-infinity me-2"></i>Boucles</a></li>
                             <li><a class="dropdown-item" href="fonctions.html"><i class="fas fa-cogs me-2"></i>Fonctions</a></li>
                             <li><a class="dropdown-item" href="conditions.html"><i class="fas fa-code-branch me-2"></i>Conditions</a></li>
                         </ul>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="quiz.html">Quiz</a>
+                        <a class="nav-link" href="quiz.html">Quiz</a> <!-- Lien vers le quiz -->
                     </li>
                 </ul>
             </div>
         </div>
     </nav>
 
-    <!-- Hero Section Épurée -->
+    <!-- Section hero avec message principal -->
     <section class="hero-section">
         <div class="container">
             <div class="row align-items-center">
                 <div class="col-lg-6">
                     <div class="hero-content">
+                        <!-- Petits badges pour mise en avant -->
                         <div class="badge-container">
                             <span class="badge bg-gradient">Nouveau</span>
                             <span class="badge bg-outline">Éducatif</span>
                         </div>
                         <h1 class="display-4 fw-bold mt-4">
-                            Programmez avec <span class="text-gradient">clarté</span>
+                            Programmez avec <span class="text-gradient">clarté</span> <!-- Dégradé de couleur -->
                         </h1>
                         <p class="lead mt-3">
                             Transformez des concepts complexes en représentations visuelles intuitives.
@@ -82,6 +87,7 @@
                     </div>
                 </div>
                 <div class="col-lg-6">
+                    <!-- Visualisation de code animé -->
                     <div class="hero-visual">
                         <div class="code-visual">
                             <div class="code-line animate">
@@ -90,6 +96,7 @@
                                 <span class="operator">=</span> 
                                 <span class="string">"visuelle"</span>
                             </div>
+                            <!-- Chaque ligne a un délai d'animation différé -->
                             <div class="code-line animate" style="animation-delay: 0.2s">
                                 <span class="keyword">function</span> 
                                 <span class="function">apprendre</span>() {
@@ -108,7 +115,7 @@
             </div>
         </div>
         
-        <!-- Stats Bar -->
+        <!-- Barre de statistiques pour montrer des chiffres -->
         <div class="stats-bar">
             <div class="container">
                 <div class="row text-center">
@@ -141,7 +148,7 @@
         </div>
     </section>
 
-    <!-- Concepts Section -->
+    <!-- Section des concepts avec grille de cartes -->
     <section id="concepts" class="concepts-section">
         <div class="container">
             <div class="section-header text-center">
@@ -150,26 +157,26 @@
             </div>
             
             <div class="concepts-grid">
-                <!-- Variable Card -->
-                <div class="concept-card" onclick="window.location.href='variables.html'">
+                <!-- Carte pour les variables -->
+                <div class="concept-card" onclick="window.location.href='variables.html'"> <!-- Clique pour aller à la page -->
                     <div class="card-icon">
-                        <i class="fas fa-cube"></i>
+                        <i class="fas fa-cube"></i> <!-- Icone cube -->
                     </div>
                     <div class="card-content">
                         <h4>Variables</h4>
                         <p>Comme des contenants étiquetés</p>
                         <div class="visual-preview">
-                            <div class="var-box">x = 5</div>
+                            <div class="var-box">x = 5</div> <!-- Exemple visuel -->
                             <div class="var-box">nom = "Alice"</div>
                         </div>
                         <div class="card-footer">
-                            <span class="badge concept-badge">Stockage</span>
-                            <i class="fas fa-arrow-right"></i>
+                            <span class="badge concept-badge">Stockage</span> <!-- Tag -->
+                            <i class="fas fa-arrow-right"></i> <!-- Flèche -->
                         </div>
                     </div>
                 </div>
                 
-                <!-- Boucles Card -->
+                <!-- Même structure pour les autres cartes -->
                 <div class="concept-card" onclick="window.location.href='boucles.html'">
                     <div class="card-icon">
                         <i class="fas fa-infinity"></i>
@@ -179,7 +186,7 @@
                         <p>Comme un cycle répétitif</p>
                         <div class="visual-preview">
                             <div class="loop-visual">
-                                <div class="loop-circle"></div>
+                                <div class="loop-circle"></div> <!-- Animation de cercle -->
                             </div>
                         </div>
                         <div class="card-footer">
@@ -189,7 +196,7 @@
                     </div>
                 </div>
                 
-                <!-- Fonctions Card -->
+                <!-- Carte fonctions -->
                 <div class="concept-card" onclick="window.location.href='fonctions.html'">
                     <div class="card-icon">
                         <i class="fas fa-cogs"></i>
@@ -200,7 +207,7 @@
                         <div class="visual-preview">
                             <div class="function-visual">
                                 <div class="input">→</div>
-                                <div class="machine">⚙️</div>
+                                <div class="machine">⚙️</div> <!-- Emoji pour machine -->
                                 <div class="output">→</div>
                             </div>
                         </div>
@@ -211,7 +218,7 @@
                     </div>
                 </div>
                 
-                <!-- Conditions Card -->
+                <!-- Carte conditions -->
                 <div class="concept-card" onclick="window.location.href='conditions.html'">
                     <div class="card-icon">
                         <i class="fas fa-code-branch"></i>
@@ -221,7 +228,7 @@
                         <p>Comme des choix décisionnels</p>
                         <div class="visual-preview">
                             <div class="condition-visual">
-                                <div class="decision">?</div>
+                                <div class="decision">?</div> <!-- Point d'interrogation -->
                             </div>
                         </div>
                         <div class="card-footer">
@@ -234,7 +241,7 @@
         </div>
     </section>
 
-    <!-- CTA Section -->
+    <!-- Section d'appel à l'action pour le quiz -->
     <section class="cta-section">
         <div class="container">
             <div class="cta-card">
@@ -253,7 +260,7 @@
         </div>
     </section>
 
-    <!-- Footer Minimaliste -->
+    <!-- Pied de page simple -->
     <footer>
         <div class="container">
             <div class="footer-content">
@@ -267,35 +274,35 @@
                 <div class="footer-links">
                     <a href="index.html">Accueil</a>
                     <a href="quiz.html">Quiz</a>
-                    <a href="variables.html">Variables</a>
+                    <a href="variables.html">Variables</a> <!-- Liens importants -->
                     <a href="boucles.html">Boucles</a>
                 </div>
             </div>
             <div class="footer-bottom">
-                <p>&copy; 2024 CodePro. Projet éducatif - HTML/CSS/Bootstrap</p>
+                <p>&copy; 2026 CodePro. Projet éducatif - HTML/CSS/Bootstrap</p> <!-- Copyright -->
             </div>
         </div>
     </footer>
 
-    <!-- Scripts -->
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Scripts JS pour les fonctionnalités -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script> <!-- Bootstrap JS -->
     <script>
-        // Animation au scroll
+        // Animation au défilement de la page
         document.addEventListener('DOMContentLoaded', function() {
             const observerOptions = {
-                threshold: 0.1,
+                threshold: 0.1, // Déclenche quand 10% de l'élément est visible
                 rootMargin: '0px 0px -50px 0px'
             };
 
             const observer = new IntersectionObserver((entries) => {
                 entries.forEach(entry => {
                     if (entry.isIntersecting) {
-                        entry.target.classList.add('animate-in');
+                        entry.target.classList.add('animate-in'); // Ajoute classe d'animation
                     }
                 });
             }, observerOptions);
 
-            // Observer les cartes de concepts
+            // On observe chaque carte de concept
             document.querySelectorAll('.concept-card').forEach(card => {
                 observer.observe(card);
             });
