@@ -73,9 +73,9 @@ Ouvrez ensuite `index.html` dans votre navigateur. Aucune installation n'est né
 
 ## 👩‍💻 Autrice
 
-**Chimmy**
+**Chaima Baraket**
 
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?logo=linkedin&logoColor=white)](https://www.linkedin.com/in/shaymabaraket/)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?logo=linkedin&logoColor=white)](https://www.linkedin.com/in/chaimabaraket/)
 
 ---
 
