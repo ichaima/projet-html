@@ -9,7 +9,7 @@
 [![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?logo=javascript&logoColor=black)](#)
 [![Bootstrap](https://img.shields.io/badge/Bootstrap-7952B3?logo=bootstrap&logoColor=white)](#)
 
-[🌐 Voir la démo](https://ichaima.github.io/projet-html/) · [🐛 Signaler un bug](https://github.com/ichaima/projet-html/issues)
+[🌐 Voir la démo](https://ichaima.github.io/CodePro/) · [🐛 Signaler un bug](https://github.com/ichaima/CodePro/issues)
 
 </div>
 
@@ -33,7 +33,7 @@ connaissances.
 ## 🗂️ Structure du projet
 
 ```
-projet-html/
+CodePro/
 ├── index.html        # Page d'accueil
 ├── variables.html    # Concept : variables
 ├── boucles.html      # Concept : boucles
@@ -58,8 +58,8 @@ projet-html/
 ## ▶️ Lancer le projet en local
 
 ```bash
-git clone https://github.com/ichaima/projet-html.git
-cd projet-html
+git clone https://github.com/ichaima/CodePro.git
+cd CodePro
 ```
 
 Ouvrez ensuite `index.html` dans votre navigateur. Aucune installation n'est nécessaire.
